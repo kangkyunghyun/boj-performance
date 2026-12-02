@@ -4,7 +4,7 @@
   color-scheme: light dark;
   --bg: #ffffff;
   --surface: #ffffff;
-  --soft: #ecf8ff;
+  --soft: #f4f4f5;
   --fg: #16161a;
   --muted: #64646b;
   --line: #e7e7ea;
@@ -29,7 +29,7 @@
   :root {
     --bg: #101012;
     --surface: #18181b;
-    --soft: #0f1e28;
+    --soft: #1c1c20;
     --fg: #f1f1f2;
     --muted: #9d9da4;
     --line: #26262b;
@@ -417,9 +417,6 @@ h2 {
 
 .specimen {
   margin: 0;
-  padding: 28px;
-  border-radius: var(--radius-big);
-  background-color: var(--soft);
 }
 
 .specimen figcaption {
@@ -555,8 +552,9 @@ h2 {
   place-items: center;
   aspect-ratio: 4 / 3;
   overflow: hidden;
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  background-color: var(--soft);
+  background-color: var(--surface);
 }
 
 .mini {
@@ -647,15 +645,14 @@ h2 {
   background: #ffffff;
 }
 
-/* 개인정보: 옅은 하늘색 면에 두 칸(약속, 자주 묻는 질문) */
+/* 개인정보: 흰 구역에 두 칸(약속, 자주 묻는 질문). 위아래 얇은 선으로만 나눈다 */
 
 .privacy {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
   gap: 48px;
-  padding: clamp(32px, 5vw, 56px);
-  border-radius: var(--radius-big);
-  background: var(--soft);
+  padding: clamp(40px, 5vw, 56px) 0;
+  border-block: 1px solid var(--line);
 }
 
 .promises {
@@ -742,7 +739,7 @@ h2 {
 }
 
 .faq code {
-  background: var(--surface);
+  background: var(--soft);
 }
 
 /* 업데이트 소식. 목록은 landing.js가 details로 채운다. */
@@ -976,8 +973,8 @@ h2 {
 .toc {
   margin: 0 0 8px;
   padding: 18px 22px;
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--soft);
 }
 
 .toc ol {
@@ -1121,10 +1118,6 @@ h2 {
   .block,
   .footer {
     width: calc(100% - 32px);
-  }
-
-  .specimen {
-    padding: 16px;
   }
 
   .specimen-card {
