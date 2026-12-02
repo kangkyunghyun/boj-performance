@@ -12,7 +12,7 @@ description: 새 버전을 스토어에 내거나 배포본을 긴급 수정할 
 | 1 | 브랜치 | create-branch로 `release/<버전>`(`origin/develop` 기준) 또는 `hotfix/<버전>`(`origin/main` 기준) |
 | 2 | 버전 | `src/manifest.json`의 `version`을 `<버전>`으로 올림. hotfix는 수정 커밋도 이 브랜치에 둠 |
 | 3 | 노트 | `docs/releases/v<버전>.md`를 씀. 형식은 `docs/releases/README.md`. 앞 태그 이후 `git log`와 병합된 PR을 보고 사용자 문구로 쓰며 PR 제목을 옮기지 않음 |
-| 4 | 문구 | release-copy로 계속 알릴 기능이 있는지 보고, 있으면 `docs/copy/`의 스토어 설명 기능 소개와 홍보글에 한 줄씩 더함. 스토어 설명에 버전별 변경은 쓰지 않음 |
+| 4 | 문구 | release-copy로 계속 알릴 기능이 있는지 보고, 있으면 `docs/copy/`의 스토어 설명 기능 소개와 홍보글에 한 줄씩 더함. 스토어 설명에 버전별 변경은 쓰지 않음. 해가 바뀐 뒤 첫 release면 랜딩 푸터 연도도 고침(단계별 규칙) |
 | 5 | 커밋 | create-commit. 버전, 노트, 문구를 한 커밋 `chore: <버전> 버전 올림과 릴리스 노트` |
 | 6 | PR | create-pr로 base `main` Draft PR. 제목 `chore: <버전> 릴리스 (#이슈번호)`, hotfix는 `fix: ... (#이슈번호)` |
 | 7 | 병합 | 사용자 지시 뒤 merge commit으로 `main`에 병합 |
@@ -26,6 +26,7 @@ description: 새 버전을 스토어에 내거나 배포본을 긴급 수정할 
 - 버전은 `src/manifest.json`의 현재 값보다 커야 한다. 스토어는 같은 버전이나 낮은 버전을 다시 받지 않는다.
 - 이전 버전으로 되돌릴 때도 이전 내용을 hotfix로 만들고 버전을 올려 다시 낸다.
 - PR 본문의 스토어 영향에 버전 변경과 manifest 권한 변경을 적는다. `host_permissions`에 새 호스트가 생기면 "Chrome 정책상 새 권한 경고 대상. 업데이트 뒤 사용자가 승인할 때까지 확장이 꺼질 수 있음"을 함께 적는다.
+- 해가 바뀐 뒤 첫 release에서 랜딩 푸터의 저작권 연도를 범위로 고친다. `landing/` 아래 페이지의 `© 2026 Nageune Lab`을 `© 2026–<올해> Nageune Lab`으로 바꾸고, 처음 공개한 해 2026은 그대로 둔다. 스크립트로 자동 갱신하지 않는다.
 - 태그는 병합된 `main` 커밋을 확인한 뒤 단다.
 
 ```bash
