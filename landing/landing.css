@@ -8,7 +8,6 @@
   --fg: #16161a;
   --muted: #64646b;
   --line: #e7e7ea;
-  --grid: #efeff1;
   --accent: #1460cf;
   --mine: #16161a;
   --bar: #d4d4d8;
@@ -34,7 +33,6 @@
     --fg: #f1f1f2;
     --muted: #9d9da4;
     --line: #26262b;
-    --grid: #1f1f23;
     --accent: #5aa9ff;
     --mine: #f1f1f2;
     --bar: #3a3a40;
@@ -422,8 +420,6 @@ h2 {
   padding: 28px;
   border-radius: var(--radius-big);
   background-color: var(--soft);
-  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 22px 22px;
 }
 
 .specimen figcaption {
@@ -533,7 +529,7 @@ h2 {
   }
 }
 
-/* 기능 카드: 모눈종이 위의 작은 화면 */
+/* 기능 카드: 옅은 면 위의 작은 화면 */
 
 .cards {
   display: grid;
@@ -559,11 +555,8 @@ h2 {
   place-items: center;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border: 1px solid var(--line);
   border-radius: var(--radius);
-  background-color: var(--surface);
-  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 22px 22px;
+  background-color: var(--soft);
 }
 
 .mini {
