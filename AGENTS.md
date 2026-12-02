@@ -23,7 +23,7 @@ scripts/            배포 자동화 전용. 확장에 들어가지 않음. Node
 ├── publish-chrome.js   Chrome Web Store API 업로드·게시
 ├── publish-firefox.js  AMO API 업로드·검증 대기·버전 생성(노트는 Internal 제외)
 └── lib.js          환경 변수, API 호출 공용
-landing/            GitHub Pages 랜딩(소개, 캡처, 스토어 링크, 업데이트 소식), privacy/ 개인정보 처리방침, robots.txt·sitemap.xml·IndexNow 키. 빌드·외부 라이브러리 없음. 확장에 들어가지 않음
+landing/            GitHub Pages 랜딩(소개, 캡처, 스토어 링크, 업데이트 소식), privacy/ 개인정보 처리방침, robots.txt·sitemap.xml·IndexNow 키, analytics.js 방문 통계(GA4). 빌드·외부 라이브러리 없음(외부 스크립트는 gtag.js만). 확장에 들어가지 않음
 └── landing.js      Releases API → 노트 표시. Internal 거르기를 publish-firefox.js도 require
 docs/releases/      버전별 릴리스 노트 원본 v<버전>.md. 형식은 그 폴더 README
 docs/copy/          스토어 설명·커뮤니티 홍보글 원본. 붙여 넣기와 게시는 사람이 함

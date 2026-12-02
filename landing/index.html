@@ -50,6 +50,9 @@
   }
   </script>
   <link rel="icon" href="assets/icon.png">
+  <!-- 랜딩 방문 통계(GA4). 처리방침 8번 참고 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-00N6X7MDE4"></script>
+  <script src="/analytics.js"></script>
   <link rel="stylesheet" href="landing.css">
 </head>
 <body>
@@ -165,14 +168,15 @@
     <section class="block privacy" id="privacy" aria-labelledby="privacy-title">
       <div class="privacy-copy">
         <p class="kicker">개인정보</p>
-        <h2 id="privacy-title">내 기록은<br>BOJ 밖으로 나가지 않아요.</h2>
-        <p class="sub">가입도 광고도 없어요. 확장은 acmicpc.net에만 요청해요.</p>
+        <h2 id="privacy-title">확장 프로그램은 내 기록을<br>BOJ 밖으로 보내지 않아요.</h2>
+        <p class="sub">가입도 광고도 없어요. 확장 프로그램은 acmicpc.net에만 요청해요. 이 홈페이지의 방문 통계는 Google Analytics로 따로 집계해요.</p>
         <dl class="promises">
-          <div><dt>0</dt><dd>운영자에게 보내는 데이터</dd></div>
-          <div><dt>11번</dt><dd>페이지 한 번에 보내는 BOJ 요청 상한</dd></div>
-          <div><dt>탭</dt><dd>받은 기록을 두는 곳. 닫으면 사라져요</dd></div>
+          <div><dt>0</dt><dd>확장 프로그램이 운영자에게 보내는 데이터</dd></div>
+          <div><dt>11번</dt><dd>확장 프로그램이 페이지 한 번에 보내는 BOJ 요청 상한</dd></div>
+          <div><dt>탭</dt><dd>확장 프로그램이 받은 기록을 두는 곳. 닫으면 사라져요</dd></div>
         </dl>
-        <a class="more" href="https://github.com/kangkyunghyun/boj-performance" target="_blank" rel="noopener noreferrer">소스 코드 보기 <span aria-hidden="true">→</span></a>
+        <p class="note">홈페이지 방문 통계에 대한 내용은 <a class="lnk" href="/privacy/">개인정보 처리방침</a>에 있어요.</p>
+        <a class="more" href="https://github.com/kangkyunghyun/boj-performance" target="_blank" rel="noopener noreferrer">확장 프로그램 소스 코드 보기 <span aria-hidden="true">→</span></a>
       </div>
 
       <div class="faq">
