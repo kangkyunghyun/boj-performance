@@ -4,50 +4,104 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#111318">
   <title>BOJ Performance</title>
   <meta name="description" content="백준 온라인 저지(BOJ) 채점 현황에 내 코드의 실행 시간과 메모리 위치를 그래프로 보여주는 브라우저 확장">
+  <meta property="og:title" content="BOJ Performance">
+  <meta property="og:description" content="백준 채점 현황에서 내 코드의 실행 시간과 메모리가 상위 몇 %인지 그래프로 보여 주는 브라우저 확장 프로그램">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/screenshot.png">
   <link rel="icon" href="assets/icon.png">
   <link rel="stylesheet" href="landing.css">
 </head>
 <body>
-  <main>
-    <header>
-      <img src="assets/icon.png" alt="" width="64" height="64">
-      <h1>BOJ Performance</h1>
-      <p class="lead">백준 채점 현황에서 내 코드의 실행 시간과 메모리가<br>다른 정답 제출 사이 어디쯤인지 그래프로 보여줍니다.</p>
-      <nav class="stores" aria-label="설치">
-        <a href="https://chromewebstore.google.com/detail/boj-performance/bklabnmnfggmenngdnlndikconflcbij">Chrome 웹 스토어</a>
-        <a href="https://store.whale.naver.com/detail/clhhbjiamhmgpehbmmacbppbiiijccpd">웨일 스토어</a>
-        <a href="https://addons.mozilla.org/ko/firefox/addon/boj-performance">Firefox Add-ons</a>
-      </nav>
-    </header>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
 
-    <section aria-labelledby="where">
-      <h2 id="where">어디서 보이나요</h2>
-      <p>로그인한 상태로 내가 맞은 문제의 <strong>채점 현황</strong>(<code>acmicpc.net/status?problem_id=…</code>)을 열면 결과 표 위에 카드 두 개가 생깁니다.</p>
-      <figure>
+  <header class="sky">
+    <div class="stars" aria-hidden="true"><i style="left:8%;top:26%;opacity:.5"></i><i style="left:17%;top:62%;opacity:.3"></i><i style="left:24%;top:14%;opacity:.35"></i><i style="left:33%;top:44%;opacity:.25"></i><i style="left:41%;top:20%;opacity:.5"></i><i style="left:52%;top:70%;opacity:.25"></i><i style="left:58%;top:32%;opacity:.45"></i><i style="left:66%;top:12%;opacity:.3"></i><i style="left:71%;top:54%;opacity:.35"></i><i style="left:79%;top:24%;opacity:.5"></i><i style="left:86%;top:66%;opacity:.3"></i><i style="left:92%;top:36%;opacity:.45"></i><i style="left:96%;top:10%;opacity:.3"></i></div>
+    <div class="shell">
+      <div class="bar">
+        <a href="#main" class="brand"><img src="assets/icon.png" alt="" width="22" height="22"><span>BOJ Performance</span></a>
+        <nav aria-label="주 메뉴">
+          <a class="navlink" href="#features">기능</a>
+          <a class="navlink" href="#how">사용 방법</a>
+          <a class="navlink" href="#releases">업데이트</a>
+          <a class="navlink" href="https://github.com/kangkyunghyun/boj-performance" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+      <div class="hero">
+        <h1><img src="assets/icon.png" alt="" width="40" height="40">BOJ Performance</h1>
+        <p>백준 채점 현황에서 내 코드의 실행 시간과 메모리가 상위 몇 %인지 그래프로 보여 주는 브라우저 확장 프로그램</p>
+      </div>
+    </div>
+    <div class="clouds" aria-hidden="true">
+      <svg class="cl" viewBox="0 0 200 24" width="200" height="24"><g><circle cx="18" cy="30" r="20"/><circle cx="52" cy="22" r="17"/><circle cx="86" cy="27" r="15"/><circle cx="116" cy="31" r="13"/><rect x="0" y="22" width="132" height="4"/></g></svg>
+      <svg class="cr" viewBox="0 0 150 24" width="150" height="24"><g><circle cx="30" cy="31" r="12"/><circle cx="60" cy="26" r="15"/><circle cx="96" cy="22" r="18"/><circle cx="134" cy="28" r="18"/><rect x="20" y="22" width="130" height="4"/></g></svg>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    <dl class="facts">
+      <div><dt>지원 브라우저</dt><dd>Chrome · Firefox · 웨일</dd></div>
+      <div><dt>비교 범위</dt><dd>최근 정답 최대 200건</dd></div>
+      <div><dt>데이터</dt><dd>BOJ 밖으로 보내지 않음</dd></div>
+      <div><dt>가격</dt><dd class="live">무료</dd></div>
+    </dl>
+
+    <div class="chips">
+      <a class="chip" href="https://chromewebstore.google.com/detail/boj-performance/bklabnmnfggmenngdnlndikconflcbij" target="_blank" rel="noopener noreferrer">Chrome 웹 스토어 <svg class="icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+      <a class="chip" href="https://addons.mozilla.org/ko/firefox/addon/boj-performance" target="_blank" rel="noopener noreferrer">Firefox Add-ons <svg class="icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+      <a class="chip" href="https://store.whale.naver.com/detail/clhhbjiamhmgpehbmmacbppbiiijccpd" target="_blank" rel="noopener noreferrer">웨일 스토어 <svg class="icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+      <a class="chip" href="https://github.com/kangkyunghyun/boj-performance" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+    </div>
+
+    <figure class="shot">
+      <picture>
+        <source srcset="assets/screenshot-dark.png" media="(prefers-color-scheme: dark)">
         <img src="assets/screenshot.png" width="1400" height="506" alt="채점 현황 결과 표 위의 실행 시간 카드와 메모리 카드. 언어 필터 모든 언어, 실행 시간 57 ms 상위 40.00%, 메모리 11616 KB 상위 44.50%, 각 카드 아래에 분포 막대 그래프와 강조된 내 막대">
-      </figure>
-      <ul>
-        <li>실행 시간과 메모리 카드에 내 최고 기록, 상위 비율, 최근 정답 제출 최대 200건의 분포를 보여줍니다.</li>
-        <li>채점 현황의 언어 필터를 따릅니다. 언어를 고르면 같은 언어로 맞은 제출끼리 비교합니다.</li>
-        <li>BOJ 말고 다른 서버로는 아무것도 보내지 않습니다.</li>
+      </picture>
+    </figure>
+
+    <section class="sec" id="features" aria-labelledby="features-title">
+      <h2 class="label" id="features-title"><svg class="star" viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M12 1.5 13.9 10.1 22.5 12 13.9 13.9 12 22.5 10.1 13.9 1.5 12 10.1 10.1Z"/></svg>기능</h2>
+      <ul class="ilist">
+        <li class="irow"><span class="t">실행 시간과 메모리 분포<small>실행 시간(ms)과 메모리(KB) 분포를 막대 그래프 두 개로 보여 주고, 내 기록이 든 막대를 강조해요.</small></span></li>
+        <li class="irow"><span class="t">상위 비율<small>최근 정답 제출 최대 200건 안에서 "상위 15.20%"처럼 내 최고 기록의 위치를 숫자로 보여 줘요.</small></span></li>
+        <li class="irow"><span class="t">언어 선택을 그대로 따르기<small>채점 현황에서 언어를 고르면 같은 언어로 맞은 제출끼리 비교해요.</small></span></li>
+        <li class="irow"><span class="t">읽기 쉬운 분포<small>값이 넓게 퍼진 문제는 구간으로 묶어 막대가 빽빽하지 않게 보여 줘요.</small></span></li>
+        <li class="irow"><span class="t">새 제출만 다시 받기<small>같은 탭에서 같은 문제를 다시 열면 그 사이 생긴 제출만 받아 붙여요.</small></span></li>
+        <li class="irow"><span class="t">다크 모드와 접근성<small>boj-extended 테마 설정을 따르고, 없으면 운영체제 설정을 따라요. 키보드와 화면 낭독기로도 읽을 수 있어요.</small></span></li>
       </ul>
     </section>
 
-    <section aria-labelledby="updates">
-      <h2 id="updates">업데이트 소식</h2>
-      <p id="release-status" role="status">불러오는 중…</p>
-      <div id="release-list" class="releases"></div>
-      <p><a href="https://github.com/kangkyunghyun/boj-performance/releases">GitHub에서 전체 릴리스 보기</a></p>
+    <section class="sec" id="how" aria-labelledby="how-title">
+      <h2 class="label" id="how-title"><svg class="star" viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M12 1.5 13.9 10.1 22.5 12 13.9 13.9 12 22.5 10.1 13.9 1.5 12 10.1 10.1Z"/></svg>사용 방법</h2>
+      <ol class="steps">
+        <li>쓰는 브라우저의 스토어에서 확장을 설치해요.</li>
+        <li>BOJ에 로그인해요.</li>
+        <li>내가 맞은 문제의 채점 현황(<code>acmicpc.net/status?problem_id=…</code>)을 열면 결과 표 위에 카드 두 개가 생겨요.</li>
+      </ol>
+      <p class="note">가입과 광고가 없고, BOJ 말고 다른 서버로는 아무것도 보내지 않아요.</p>
     </section>
 
-    <footer>
-      <a href="https://github.com/kangkyunghyun/boj-performance">GitHub</a>
-      ·
-      <a href="https://github.com/kangkyunghyun/boj-performance/issues">버그 제보·기능 제안</a>
-    </footer>
+    <section class="sec" id="releases" aria-labelledby="releases-title">
+      <h2 class="label" id="releases-title"><svg class="star" viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M12 1.5 13.9 10.1 22.5 12 13.9 13.9 12 22.5 10.1 13.9 1.5 12 10.1 10.1Z"/></svg>업데이트<a href="https://github.com/kangkyunghyun/boj-performance/releases" target="_blank" rel="noopener noreferrer">전체 <svg class="icon" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></h2>
+      <p id="release-status" class="note" role="status">불러오는 중…</p>
+      <div id="release-list" class="releases"></div>
+    </section>
   </main>
+
+  <footer class="site-footer shell">
+    <div class="foot-top">
+      <a href="#main" class="foot-brand"><img src="assets/icon.png" alt="" width="18" height="18"> BOJ Performance</a>
+      <div class="foot-links">
+        <a href="https://github.com/kangkyunghyun/boj-performance" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/kangkyunghyun/boj-performance/issues" target="_blank" rel="noopener noreferrer">버그 제보·기능 제안</a>
+        <a href="https://github.com/kangkyunghyun/boj-performance/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+      </div>
+    </div>
+    <p class="copy">© 2026 <a href="https://nageunelab.com/" target="_blank" rel="noopener noreferrer">Nageune Lab</a></p>
+  </footer>
   <script src="landing.js"></script>
 </body>
 </html>

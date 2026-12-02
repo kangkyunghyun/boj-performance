@@ -63,8 +63,9 @@
 | 주소 | `https://kangkyunghyun.github.io/boj-performance/`<br>manifest `homepage_url`([4-1-6](4-1-CONTRACT.md#4-1-6-외부-링크)) |
 | 소스 | 저장소의 랜딩 폴더. 빌드와 외부 라이브러리 없이 그대로 올림 |
 | 배포 | GitHub Pages(소스: GitHub Actions)<br>`main` push 가운데 랜딩 폴더나 배포 워크플로가 바뀐 경우와 수동 실행<br>`github-pages` 환경이 `main`만 허용해 다른 브랜치에서는 배포하지 않음 |
-| 내용 | 확장 소개와 보이는 곳, 채점 현황 캡처, 스토어 링크 3개, 업데이트 소식, GitHub 저장소와 이슈 링크 |
+| 내용 | 확장 이름과 한 줄 소개, 요약(지원 브라우저, 비교 범위, 데이터, 가격), 스토어 링크 3개와 GitHub 링크, 채점 현황 캡처, 기능 목록, 사용 방법, 업데이트 소식, GitHub 저장소와 이슈 링크 |
+| 디자인 | 나그네랩 사이트(`https://nageunelab.com/`)와 같은 토큰(색, 글꼴, 폭, 둥글기)과 구성 요소(밤하늘 머리와 구름 경계, 별 표식 머리글, 줄 목록, 칩)<br>강조색은 나그네랩 별색. 문체는 해요체 |
 | 업데이트 소식 | `GET https://api.github.com/repos/kangkyunghyun/boj-performance/releases?per_page=10`에서 draft가 아닌 최근 3개<br>최신 하나만 펼침. 버전 이름과 게시 날짜를 보임<br>본문은 `### Internal` 절을 빼고 제목, 목록, 문단, `` `코드` ``만 글자로 보임. 본문의 HTML은 해석하지 않고 글자 그대로 |
 | 캐시 | 받은 3개를 탭의 `sessionStorage`에 두고 같은 탭에서는 다시 요청하지 않음<br>인증 없는 GitHub API 한도가 IP당 시간당 60회 |
-| 실패 | 요청 실패, 응답 형식 오류, Release 0개이면 "업데이트 소식을 불러오지 못했습니다" 문구. GitHub 릴리스 페이지 링크는 늘 보임 |
-| 색 | 운영체제 색 모드(`prefers-color-scheme`)만 따름. 전환 버튼 없음 |
+| 실패 | 요청 실패, 응답 형식 오류, Release 0개이면 "업데이트 소식을 불러오지 못했어요" 문구. GitHub 릴리스 페이지 링크는 늘 보임 |
+| 색 | 운영체제 색 모드(`prefers-color-scheme`)만 따름. 전환 버튼 없음<br>어두운 모드에서는 채점 현황 캡처도 어두운 테마 캡처로 바뀜 |

@@ -1,145 +1,484 @@
+/* 나그네랩 사이트(nageunelab.com)와 같은 디자인 시스템. 토큰 이름과 값, 구성 요소(밤하늘 머리, 구름 경계,
+   별 표식 머리글, 줄 목록, 칩)를 그대로 쓴다. 저장소가 달라 파일을 공유할 수 없으니 값이 바뀌면 손으로 맞춘다. */
 :root {
+  color-scheme: light dark;
+  --night: #111318;
   --bg: #ffffff;
-  --fg: #1f2328;
-  --muted: #59636e;
-  --line: #d1d9e0;
-  --accent: #0969da;
-  --panel: #f6f8fa;
+  --fg: #111318;
+  --fg2: #3a3e47;
+  --fg3: #6b6f78;
+  --line: #ebecef;
+  --code-bg: #f5f6f8;
+  --star: #e3a92b;
+  --star-ink: #8f5f00;
+  --live: #17803f;
+  --r: 8px;
+  --wide: 64rem;
+  --pad: clamp(1.1rem, 5vw, 2rem);
 }
 
+/* 운영체제 색 모드만 따른다. 전환 버튼은 없다. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0d1117;
-    --fg: #e6edf3;
-    --muted: #9198a1;
-    --line: #3d444d;
-    --accent: #4493f8;
-    --panel: #151b23;
+    --bg: #15171d;
+    --fg: #eef0f3;
+    --fg2: #c9ccd3;
+    --fg3: #8e939d;
+    --line: #262a33;
+    --code-bg: #1c1f27;
+    --star-ink: #f0c25a;
+    --live: #4cc38a;
   }
 }
 
-* {
-  box-sizing: border-box;
+html {
+  scrollbar-gutter: stable;
+  scroll-padding-top: 1rem;
 }
 
 body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
-}
-
-main {
-  max-width: 880px;
-  margin: 0 auto;
-  padding: 48px 20px;
-}
-
-header {
-  text-align: center;
-}
-
-h1 {
-  margin: 8px 0 4px;
-  font-size: 2rem;
-}
-
-h2 {
-  margin-top: 56px;
-  font-size: 1.35rem;
-}
-
-.lead {
-  color: var(--muted);
-  font-size: 1.1rem;
+  font-family: "Pretendard Variable", Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
-  color: var(--accent);
-}
-
-code {
-  padding: 0 4px;
-  border-radius: 4px;
-  background: var(--panel);
-  font-size: 0.9em;
-}
-
-.stores {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 24px;
-}
-
-.stores a {
-  padding: 8px 16px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  color: var(--fg);
-  font-weight: 600;
+  color: inherit;
   text-decoration: none;
 }
 
-.stores a:hover,
-.stores a:focus-visible {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-figure {
-  margin: 24px 0;
-}
-
-/* 캡처는 BOJ 밝은 화면이라 어두운 페이지에서도 흰 배경 그대로 두고 테두리만 맞춘다 */
-figure img {
+img {
   display: block;
-  width: 100%;
+  max-width: 100%;
   height: auto;
+}
+
+code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--code-bg);
+  font-size: 0.875em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--star-ink);
+  outline-offset: 2px;
+}
+
+.sky :focus-visible {
+  outline-color: var(--star);
+}
+
+.skip {
+  position: absolute;
+  top: 0;
+  left: -999px;
+}
+
+.skip:focus {
+  z-index: 99;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: var(--r);
+  background: var(--bg);
+}
+
+.shell {
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding-inline: var(--pad);
+}
+
+.icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.star {
+  fill: currentColor;
+}
+
+/* 밤하늘 머리. 테마와 무관하게 늘 어둡다. */
+
+.sky {
+  position: relative;
+  overflow: hidden;
+  background: var(--night);
+  color: #f3f4f6;
+}
+
+.sky .shell {
+  position: relative;
+}
+
+.stars i {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #ffffff;
+  font-size: 1.02rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.brand img,
+.foot-brand img {
+  border-radius: 5px;
+}
+
+.bar nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.navlink {
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  color: #a9adb7;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.16s;
+}
+
+.navlink:hover {
+  color: #ffffff;
+}
+
+.hero {
+  padding: clamp(1.2rem, 4vw, 2rem) 0 3.2rem;
+}
+
+.hero h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(1.6rem, 4.5vw, 2.2rem);
+  letter-spacing: -0.035em;
+  line-height: 1.3;
+}
+
+.hero h1 img {
+  border-radius: 9px;
+}
+
+.hero p {
+  max-width: 48rem;
+  margin: 0.6rem 0 0;
+  color: #a9adb7;
+}
+
+.clouds {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 24px;
+  pointer-events: none;
+}
+
+.clouds svg {
+  position: absolute;
+  bottom: 0;
+  display: block;
+  fill: var(--bg);
+}
+
+.clouds .cl {
+  left: 0;
+}
+
+.clouds .cr {
+  right: 0;
+}
+
+/* 본문 */
+
+main.shell {
+  padding-top: 2.2rem;
+  padding-bottom: 4rem;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0 0 1.4rem;
+  padding: 1rem 0;
+  border-block: 1px solid var(--line);
+}
+
+.facts dt {
+  color: var(--fg3);
+  font-size: 0.8rem;
+}
+
+.facts dd {
+  margin: 0.15rem 0 0;
+  font-weight: 600;
+}
+
+.facts .live {
+  color: var(--live);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.7rem;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 999px;
+  color: var(--fg2);
+  font-size: 0.8125rem;
+  transition: border-color 0.16s, color 0.16s;
+}
+
+.chip:hover {
+  border-color: var(--star);
+  color: var(--fg);
+}
+
+.shot {
+  overflow: hidden;
+  margin: 1.6rem 0 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--code-bg);
+}
+
+.shot img {
+  width: 100%;
+}
+
+.sec {
+  margin-top: 3rem;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.8rem;
+  color: var(--fg3);
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+}
+
+.label .star {
+  color: var(--star);
+}
+
+.label a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+  color: var(--fg3);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.label a:hover {
+  color: var(--fg);
+}
+
+.ilist {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.irow {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.irow .t {
+  font-weight: 600;
+}
+
+.irow .t small {
+  margin-left: 0.5rem;
+  color: var(--fg3);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.steps {
+  margin: 0;
+  padding: 0 0 0 1.3rem;
+  color: var(--fg2);
+}
+
+.steps li + li {
+  margin-top: 0.3rem;
+}
+
+.steps li::marker {
+  color: var(--fg3);
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  margin: 0.9rem 0 0;
+  color: var(--fg3);
+  font-size: 0.875rem;
+}
+
+/* 업데이트 소식. 목록은 landing.js가 details로 채운다. */
+
+.releases {
+  border-top: 1px solid var(--line);
 }
 
 .releases details {
-  margin-bottom: 12px;
-  padding: 12px 16px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--panel);
+  border-bottom: 1px solid var(--line);
 }
 
 .releases summary {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.8rem 0;
   cursor: pointer;
+  list-style: none;
+}
+
+.releases summary::-webkit-details-marker {
+  display: none;
+}
+
+.releases summary strong {
+  font-weight: 600;
+  transition: color 0.16s;
+}
+
+.releases summary:hover strong {
+  color: var(--star-ink);
 }
 
 .releases time {
-  margin-left: 8px;
-  color: var(--muted);
-  font-size: 0.9em;
+  margin-left: auto;
+  color: var(--fg3);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .releases h4 {
-  margin: 12px 0 4px;
+  margin: 0.2rem 0 0.3rem;
+  color: var(--fg3);
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
 }
 
 .releases ul {
-  margin: 0;
-  padding-left: 20px;
+  margin: 0 0 0.9rem;
+  padding-left: 1.2rem;
+  color: var(--fg2);
+  font-size: 0.95rem;
 }
 
-#release-status {
-  color: var(--muted);
+.releases li::marker {
+  color: var(--star);
 }
 
-footer {
-  margin-top: 56px;
-  padding-top: 16px;
+.releases details > p {
+  margin: 0 0 0.9rem;
+  color: var(--fg2);
+  font-size: 0.95rem;
+}
+
+/* 푸터 */
+
+.site-footer {
+  padding-bottom: 2.5rem;
+  color: var(--fg3);
+  font-size: 0.8125rem;
+}
+
+.foot-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding-top: 2rem;
   border-top: 1px solid var(--line);
-  color: var(--muted);
-  text-align: center;
 }
 
-header img {
-  border-radius: 14px;
+.foot-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--fg);
+  font-weight: 650;
+}
+
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+}
+
+.foot-links a:hover,
+.copy a:hover {
+  color: var(--fg);
+}
+
+.copy {
+  margin: 0;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .irow .t small {
+    display: block;
+    margin: 0.1rem 0 0;
+  }
 }
