@@ -726,10 +726,7 @@ h2 {
   font-size: 20px;
   font-weight: 400;
   line-height: 1;
-}
-
-.faq details[open] summary::after {
-  content: "−";
+  transition: transform 0.3s ease;
 }
 
 .faq details p {
@@ -791,10 +788,32 @@ h2 {
   width: 16px;
   color: var(--muted);
   text-align: center;
+  transition: transform 0.3s ease;
 }
 
+/* 아코디언 펼침 모션. 펼친 내용의 높이를 0에서 내용 높이까지 바꾸고 +는 45도 돌아 ×가 된다.
+   ::details-content를 모르는 브라우저는 바로 펼쳐진다(스크립트 없음). */
+:root {
+  interpolate-size: allow-keywords;
+}
+
+.faq details::details-content,
+.releases details::details-content {
+  block-size: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: block-size 0.32s ease, opacity 0.24s ease, content-visibility 0.32s allow-discrete;
+}
+
+.faq details[open]::details-content,
+.releases details[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+.faq details[open] summary::after,
 .releases details[open] summary::after {
-  content: "−";
+  transform: rotate(45deg);
 }
 
 .releases h4 {
@@ -987,5 +1006,12 @@ h2 {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .faq details::details-content,
+  .releases details::details-content,
+  .faq summary::after,
+  .releases summary::after {
+    transition: none;
   }
 }
