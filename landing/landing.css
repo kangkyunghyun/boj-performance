@@ -472,7 +472,127 @@ main.shell {
   font-size: 0.75rem;
 }
 
+/* 문서 페이지(개인정보 처리방침) */
+
+.page-head p {
+  color: #b4b8c1;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.lnk {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.toc {
+  margin: 0 0 1rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+
+.toc ol {
+  columns: 2;
+  column-gap: 2rem;
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.875rem;
+}
+
+.toc li {
+  margin: 0.15rem 0;
+}
+
+.toc a {
+  color: var(--fg2);
+}
+
+.toc a:hover {
+  color: var(--star-ink);
+}
+
+.doc h2 {
+  margin: 2.2rem 0 0.6rem;
+  font-size: 1.05rem;
+  letter-spacing: -0.03em;
+  line-height: 1.4;
+}
+
+.doc p,
+.doc li {
+  color: var(--fg2);
+  font-size: 0.95rem;
+}
+
+.doc .lnk {
+  color: var(--star-ink);
+}
+
+.doc code {
+  font-size: 0.8125rem;
+}
+
+.doc table {
+  width: 100%;
+  margin: 0 0 1rem;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.doc th,
+.doc td {
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.doc th {
+  color: var(--fg3);
+  font-weight: 600;
+}
+
+.doc td {
+  color: var(--fg2);
+}
+
+.doc td:first-child {
+  white-space: nowrap;
+}
+
+.foot-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem 1.5rem;
+}
+
+.policy {
+  margin: 0;
+}
+
+.policy a {
+  color: var(--fg);
+  font-weight: 700;
+}
+
+.policy a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 @media (max-width: 640px) {
+  .toc ol {
+    columns: 1;
+  }
+
+  .doc table {
+    display: block;
+    overflow-x: auto;
+  }
+
   .facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
