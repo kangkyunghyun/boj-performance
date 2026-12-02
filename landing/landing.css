@@ -1,17 +1,17 @@
 /* 랜딩 디자인 토큰. 색은 확장 카드에서 가져온다: 먹색 내 막대, 회색 막대, 상위 비율 파란색.
-   바탕은 따뜻한 종이색, 첫 화면은 늘 어두운 흑연색이다. 글자에 쓰는 색은 대비 4.5:1 이상으로 맞췄다. */
+   바탕은 흰색, 첫 화면은 늘 어두운 흑연색이다. 글자에 쓰는 색은 대비 4.5:1 이상으로 맞췄다. */
 :root {
   color-scheme: light dark;
-  --bg: #f7f6f3;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --soft: #efede7;
+  --soft: #f4f4f5;
   --fg: #16161a;
   --muted: #64646b;
-  --line: #e4e2dc;
-  --grid: #eceae4;
+  --line: #e7e7ea;
+  --grid: #efeff1;
   --accent: #1460cf;
   --mine: #16161a;
-  --bar: #d6d4cd;
+  --bar: #d4d4d8;
   --btn: #16161a;
   --btn-fg: #ffffff;
   --hero: #141518;
@@ -236,10 +236,9 @@ code {
 
 .hero-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 12px 18px;
+  gap: 14px;
   margin-top: 28px;
 }
 
@@ -655,7 +654,7 @@ h2 {
   background: #ffffff;
 }
 
-/* 개인정보: 종이색 면에 두 칸(약속, 자주 묻는 질문) */
+/* 개인정보: 옅은 회색 면에 두 칸(약속, 자주 묻는 질문) */
 
 .privacy {
   display: grid;
