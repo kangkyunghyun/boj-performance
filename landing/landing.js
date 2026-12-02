@@ -116,7 +116,7 @@
       list.replaceChildren(...releases.map((r, i) => renderRelease(doc, r, i === 0)));
       status.hidden = true;
     } catch {
-      status.textContent = "업데이트 소식을 불러오지 못했어요. 오른쪽 위 전체에서 GitHub 릴리스를 볼 수 있어요.";
+      status.textContent = "업데이트 소식을 불러오지 못했어요. 아래 GitHub 릴리스에서 볼 수 있어요.";
     }
   }
 
