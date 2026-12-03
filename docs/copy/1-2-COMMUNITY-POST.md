@@ -1,7 +1,7 @@
 # 1-2. 커뮤니티 홍보글
 
 BOJ 게시판의 홍보 게시판과 PS 마이너 갤러리에 올리는 글 원본이다. 2026-11-25에 올린 글이 기준이고, 셋째 줄만 [D-024](../spec/DECISIONS.md#d-024)에 맞춰 고쳤다(게시한 글은 "같은 언어로 맞은 제출끼리 비교합니다."). BOJ 게시판은 [166535](https://www.acmicpc.net/board/view/166535), PS 갤러리는 [58048](https://gall.dcinside.com/mgallery/board/view/?id=ps&no=58048)이다.
-스토어 설명은 [1-1-1](1-1-STORE-LISTING.md#1-1-1-한국어)이 맡고, 변경 이력은 [랜딩의 업데이트 소식](https://kangkyunghyun.github.io/boj-performance/)이 맡는다. 여기서 반복하지 않는다.
+스토어 설명은 [1-1-1](1-1-STORE-LISTING.md#1-1-1-한국어)이 맡고, 변경 이력은 [랜딩의 업데이트 소식](https://boj-performance.nageunelab.com/)이 맡는다. 여기서 반복하지 않는다.
 
 ## 1-2-1 BOJ 홍보 게시판
 
@@ -40,7 +40,7 @@ https://github.com/kangkyunghyun/boj-performance
 
 | 글자 | 링크 |
 |---|---|
-| 밝은 테마 | `https://kangkyunghyun.github.io/boj-performance/assets/screenshot.png` |
+| 밝은 테마 | `https://boj-performance.nageunelab.com/assets/screenshot.png` |
 | 어두운 테마 | `https://raw.githubusercontent.com/kangkyunghyun/boj-performance/develop/docs/screenshot-theme-dark.png` |
 | 그때 받은 의견 | 지난 글 `https://www.acmicpc.net/board/view/165011` |
 
