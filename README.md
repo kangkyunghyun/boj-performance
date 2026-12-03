@@ -1,7 +1,7 @@
 # <img align="left" src="src/icons/icon48.png"/>BOJ Performance
 
 백준 온라인 저지(BOJ)의 채점 현황 페이지에서 내 코드의 실행 시간과 메모리 위치를 직관적인 그래프로 확인할 수 있는 브라우저 확장입니다.
-[홈페이지](https://kangkyunghyun.github.io/boj-performance/)에서 사용법과 업데이트 소식을 볼 수 있습니다.
+[홈페이지](https://boj-performance.nageunelab.com/)에서 사용법과 업데이트 소식을 볼 수 있습니다.
 
 <p>
   <a href="https://github.com/kangkyunghyun/boj-performance/releases/latest"><img alt="GitHub Release" src="https://img.shields.io/github/v/release/kangkyunghyun/boj-performance?style=flat-square&logo=github&label=release"></a>
@@ -57,7 +57,7 @@
 - [웨일 스토어](https://store.whale.naver.com/detail/clhhbjiamhmgpehbmmacbppbiiijccpd)
 - [Firefox Add-ons](https://addons.mozilla.org/ko/firefox/addon/boj-performance)
 
-사용법과 업데이트 소식은 [홈페이지](https://kangkyunghyun.github.io/boj-performance/)에 있습니다.
+사용법과 업데이트 소식은 [홈페이지](https://boj-performance.nageunelab.com/)에 있습니다.
 
 ### 수동 설치 (Chrome, Whale)
 1. 이 저장소를 `git clone` 하거나 ZIP으로 다운로드하여 압축을 풉니다.

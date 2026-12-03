@@ -60,7 +60,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 주소 | `https://kangkyunghyun.github.io/boj-performance/`<br>manifest `homepage_url`([4-1-6](4-1-CONTRACT.md#4-1-6-외부-링크)) |
+| 주소 | `https://boj-performance.nageunelab.com/`<br>Cloudflare DNS의 CNAME(`boj-performance` → `kangkyunghyun.github.io`, DNS only)과 저장소 Pages 커스텀 도메인, HTTPS 강제. 배포가 Actions라 `CNAME` 파일은 두지 않음<br>예전 GitHub Pages 기본 주소는 GitHub가 새 주소로 301 넘김<br>manifest `homepage_url`([4-1-6](4-1-CONTRACT.md#4-1-6-외부-링크)) |
 | 소스 | 저장소의 랜딩 폴더. 빌드와 외부 라이브러리 없이 그대로 올림. 외부 스크립트는 방문 통계용 Google 태그(gtag.js) 하나 |
 | 배포 | GitHub Pages(소스: GitHub Actions)<br>`main` push 가운데 랜딩 폴더나 배포 워크플로가 바뀐 경우와 수동 실행<br>`github-pages` 환경이 `main`만 허용해 다른 브랜치에서는 배포하지 않음 |
 | 내용 | 제목과 한 줄 소개, 설치 버튼과 다른 브라우저 링크, 브라우저 창 안의 채점 현황 캡처, 카드가 보여 주는 것, 카드 읽는 법(카드를 크게 그리고 번호로 설명), 기능 3개, 개인정보 약속과 자주 묻는 질문, 업데이트 소식, 설치 권유와 스토어 링크 3개, GitHub 저장소와 이슈 링크, 저작권 표기와 개인정보 처리방침 링크 |
