@@ -26,7 +26,7 @@ BOJ Performance는 문제를 맞힌 사람을 위한 성능 비교 확장 프로
 
 [문의 및 기여]
 버그 제보와 기능 제안은 GitHub Issues에서 받습니다.
-홈페이지: https://kangkyunghyun.github.io/boj-performance/
+홈페이지: https://boj-performance.nageunelab.com/
 GitHub: https://github.com/kangkyunghyun/boj-performance
 
 도움이 되었다면 스토어 리뷰와 GitHub Star 부탁드립니다.
