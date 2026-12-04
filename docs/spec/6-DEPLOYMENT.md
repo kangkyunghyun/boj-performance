@@ -30,7 +30,7 @@
 
 | 변경 | 조건 |
 |---|---|
-| `host_permissions`에 새 호스트 추가 | Chrome 정책상 새 권한 경고 대상<br>업데이트 뒤 사용자가 새 권한을 승인할 때까지 확장이 꺼질 수 있음 |
+| `host_permissions`에 새 호스트 추가, 경고가 붙는 `permissions` 추가 | Chrome 정책상 새 권한 경고 대상<br>업데이트 뒤 사용자가 새 권한을 승인할 때까지 확장이 꺼질 수 있음. `declarativeNetRequestWithHostAccess`도 Chromium 158에서 "모든 페이지에서 콘텐츠 차단"으로 표시됨 |
 | Firefox 확장 ID | `browser_specific_settings.gecko.id`는 `{e8f7a9c2-4b1d-4f3e-8a5c-9b2d1e0f3a4c}`<br>Firefox Add-ons에 등록된 ID와 같아야 하고 바꾸지 않음 |
 | Firefox 최소 버전 | `strict_min_version` `140.0`<br>140 미만 Firefox는 이 버전부터 업데이트를 받지 못함 |
 | Firefox 데이터 수집 선언 | `data_collection_permissions.required`는 `none`<br>2-2-6에 따라 다른 서버로 데이터를 보내지 않음 |
