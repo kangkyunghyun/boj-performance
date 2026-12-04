@@ -1,19 +1,12 @@
-/**
- * @file main.js
- * @description 확장 프로그램의 전체 로직을 조율하는 메인 파일
- */
-
 async function main() {
   const params = new URLSearchParams(window.location.search);
 
-  // 대회 페이지 확인
+  // 대회 채점 현황에서는 동작하지 않음(공정성). manifest의 exclude_globs와 같은 조건
   if (params.get("contest_id")) return;
 
-  // 문제 내 채점 현황 페이지 확인
   const problemId = params.get("problem_id");
   if (!problemId) return;
 
-  // 내 기록 조회
   const myId = getLoginId();
   if (!myId) return;
 
@@ -28,13 +21,12 @@ async function main() {
   if (!mine || mine.length === 0) return;
   const myRecord = pickBest(mine);
 
-  // UI 초기화 및 주입(스켈레톤). 테마는 여기서 한 번 판정
+  // 테마는 카드를 넣을 때 한 번만 판정
   const dark = isDarkMode();
   const ui = injectGraphContainer(dark);
   if (!ui) return;
   const { timeCard, memoryCard } = ui;
 
-  // 표본 행으로 계산하고 차트 그리기
   const draw = (rows) => {
     const submissions = rows.map(([, time, memory]) => ({ time, memory }));
     for (const [card, type] of [
@@ -79,9 +71,7 @@ async function main() {
     if (complete) saveSampleCache(cacheKey, rows);
   };
 
-  // 실행
   loadAndDraw();
 }
 
-// 메인 함수 실행
 main();

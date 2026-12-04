@@ -1,8 +1,3 @@
-/**
- * @file data.js
- * @description 데이터를 가공하거나 통계를 계산하는 함수 모음
- */
-
 // 실행 시간이 가장 짧은 제출, 같으면 메모리가 적은 제출
 function pickBest(subs) {
   return subs.reduce((best, s) =>
@@ -48,8 +43,7 @@ function makeBins(sorted) {
   return bins;
 }
 
-// 제출 데이터를 막대 그래프 형태로 가공
-// mine: 내 값이 들어간 막대 번호
+// 막대 그래프 데이터. mine: 내 값이 들어간 막대 번호
 function processData(submissions, type, myRecord) {
   const unit = type === "time" ? "ms" : "KB";
   const myVal = myRecord[type];
@@ -76,7 +70,7 @@ function processData(submissions, type, myRecord) {
   };
 }
 
-// 상위 퍼센트 계산 (묶기 전 원래 값)
+// 상위 비율은 구간으로 묶기 전 원래 값으로 계산
 function calculatePercentile(submissions, type, myRecord) {
   const total = submissions.length;
   const myVal = myRecord[type];
