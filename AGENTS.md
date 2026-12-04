@@ -9,6 +9,7 @@
 ```
 src/
 ├── manifest.json   content script 주입 범위, 권한
+├── rules.json      BOJ 조회 요청의 Sec-Fetch-* 헤더 규칙(BOJ가 document가 아닌 요청을 빈 본문으로 막음)
 ├── js/             전역 함수 공유. manifest의 js 배열 순서가 곧 의존 순서
 │   ├── utils.js    로그인 ID, 언어 필터 값의 언어명, 다크 모드 감지
 │   ├── api.js      /status HTML을 fetch → DOMParser로 크롤링

@@ -148,7 +148,7 @@
 
       <h2 id="p10">10. 안전성 확보 조치</h2>
       <ul>
-        <li>확장 프로그램은 acmicpc.net 접근 권한만 요청하고, 원격 코드를 불러오지 않습니다.</li>
+        <li>확장 프로그램은 acmicpc.net 접근 권한과, 그 사이트로 보내는 조회 요청의 헤더를 바꾸는 권한(declarativeNetRequestWithHostAccess)만 요청하고, 원격 코드를 불러오지 않습니다. 헤더 규칙은 acmicpc.net 요청에만 적용됩니다.</li>
         <li>홈페이지는 HTTPS로만 제공합니다.</li>
         <li>Google Analytics에는 이름, 이메일처럼 개인을 직접 알아볼 수 있는 정보를 보내지 않습니다.</li>
         <li>확장 프로그램과 홈페이지의 소스 코드를 <a class="lnk" href="https://github.com/kangkyunghyun/boj-performance">GitHub</a>에 공개합니다.</li>

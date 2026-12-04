@@ -48,7 +48,8 @@
 | 4-2 카드, 4-1-1 끼워 넣을 자리, 3-3-2 스켈레톤(분석 중)과 데이터 부족, 3-3-6 상태 알림 영역 | [`src/js/ui.js`](../../src/js/ui.js) |
 | 4-2 그래프, 3-3-3 툴팁 문구, 3-3-4 그래프, 3-3-5 막대와 축 색, 3-3-6 안내 아이콘과 그래프 이름 | [`src/js/graph.js`](../../src/js/graph.js) |
 | 4-2 차트 라이브러리 | [`src/js/libs/chart.js`](../../src/js/libs/chart.js). Chart.js v4.4.1 공식 압축본(`dist/chart.umd.js`) 그대로, 수정하지 않음 |
-| 4-1-2 도메인과 권한, 4-1-6 외부 링크, 4-2-2 의존 순서, 6-1 버전, 6-2 Firefox 조건 | [`src/manifest.json`](../../src/manifest.json)의 `content_scripts`(`matches`, `js` 배열 순서), `host_permissions`, `permissions`, `homepage_url`, `version`, `browser_specific_settings` |
+| 4-1-2 도메인과 권한, 4-1-6 외부 링크, 4-2-2 의존 순서, 6-1 버전, 6-2 Firefox 조건 | [`src/manifest.json`](../../src/manifest.json)의 `content_scripts`(`matches`, `js` 배열 순서), `host_permissions`, `permissions`, `declarative_net_request`, `homepage_url`, `version`, `browser_specific_settings` |
+| 4-1-3 요청 헤더 | [`src/rules.json`](../../src/rules.json) |
 | 6-1 패키지와 제출 방법 | [`.github/workflows/`](../../.github/workflows/)의 `release.yml`, `publish-chrome.yml`, `publish-firefox.yml`, [`scripts/`](../../scripts/) |
 | 6-1 릴리스 노트 | [`docs/releases/`](../releases/)의 `v<버전>.md`, 형식은 [`docs/releases/README.md`](../releases/README.md) |
 | 6-5 랜딩 페이지, 6-1 Internal 거르기 | [`landing/`](../../landing/). 거르기와 본문 나누기는 `landing.js`의 `stripInternalSection`, `parseReleaseBody`이고 `scripts/publish-firefox.js`가 같은 함수를 씀<br>배포는 [`.github/workflows/pages.yml`](../../.github/workflows/pages.yml) |

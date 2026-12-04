@@ -30,15 +30,23 @@ BOJ는 공개 API를 제공하지 않는다. BOJ Performance는 채점 현황 �
 | `www` 호스트 | `www.acmicpc.net`<br>BOJ가 301 응답으로 `acmicpc.net`에 보냄 |
 | 확장을 넣는 페이지 | `https://acmicpc.net/status*`<br>`https://www.acmicpc.net/status*`<br>그중 주소에 `problem_id=`가 있고 `contest_id=`가 없는 페이지만(`include_globs`, `exclude_globs`). 전체 채점 현황, 사용자 채점 현황, 대회 채점 현황에는 스크립트를 넣지 않음 |
 | `host_permissions` | `https://acmicpc.net/*`<br>`https://www.acmicpc.net/*` |
-| `permissions` | 없음 |
+| `permissions` | `declarativeNetRequestWithHostAccess`<br>4-1-3의 요청 헤더 규칙에만 씀. 규칙은 `host_permissions` 안(acmicpc.net)에서만 동작 |
 
 <br>
 
 ### 4-1-3 요청 헤더
 
-확장은 요청 헤더를 바꾸지 않는다. 페이지 안에서 보내는 조회는 브라우저가 `Sec-Fetch-Mode: cors`로 표시하고, BOJ는 이 요청에 결과 표가 든 HTML을 준다.
+BOJ는 `Sec-Fetch-Dest`가 `document`가 아닌 요청(페이지 안 fetch의 `empty`, iframe의 `iframe`)에 상태 200과 빈 본문을 준다(2026-12-04 확인). 페이지 스크립트는 `Sec-Fetch-*` 헤더를 바꿀 수 없다.
 
-BOJ가 `cors` 요청에 상태 200과 빈 본문을 주던 시기에는 선언형 요청 규칙으로 헤더를 페이지 이동 요청 값으로 바꿨다([D-009](DECISIONS.md#d-009)). 재오픈 뒤 이 차단이 없어져 규칙을 지웠다([D-023](DECISIONS.md#d-023)).
+그래서 확장은 선언형 요청 규칙(`src/rules.json`)으로 BOJ 채점 현황 요청의 헤더를 페이지 이동 요청 값으로 바꾼다.
+
+| 항목 | 값 |
+|---|---|
+| 대상 | acmicpc.net의 `/status` 주소(`urlFilter`는 `\|\|acmicpc.net/status`), 요청 종류 `xmlhttprequest`, `sub_frame` |
+| 바꾸는 헤더 | `Sec-Fetch-Mode: navigate`, `Sec-Fetch-Dest: document`, `Sec-Fetch-Site: same-origin`, `Sec-Fetch-User: ?1` |
+| 권한 | `declarativeNetRequestWithHostAccess`. Chromium 158 확장 상세 화면에는 `declarativeNetRequest`와 같은 "모든 페이지에서 콘텐츠 차단"으로 표시됨 |
+
+같은 차단이 있던 시기에 이 규칙을 두었다가([D-009](DECISIONS.md#d-009)) 차단이 없어져 지웠고([D-023](DECISIONS.md#d-023)), 차단이 다시 생겨 되돌렸다([D-032](DECISIONS.md#d-032)).
 
 <br>
 
