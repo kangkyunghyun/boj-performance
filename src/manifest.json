@@ -8,6 +8,8 @@
   "content_scripts": [
     {
       "matches": ["https://acmicpc.net/status*", "https://www.acmicpc.net/status*"],
+      "include_globs": ["*problem_id=*"],
+      "exclude_globs": ["*contest_id=*"],
       "js": [
         "js/libs/chart.js",
         "js/utils.js",

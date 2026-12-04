@@ -16,7 +16,7 @@ src/
 │   ├── ui.js       카드 DOM 생성·삽입
 │   ├── graph.js    Chart.js 렌더링
 │   ├── main.js     진입점
-│   └── libs/chart.js  Chart.js v4.4.1 번들. 수정 금지
+│   └── libs/chart.js  Chart.js v4.4.1 공식 압축본(dist/chart.umd.js) 그대로. 수정 금지
 └── css/            layout / card / tooltip / theme(다크)
 scripts/            배포 자동화 전용. 확장에 들어가지 않음. Node 표준 라이브러리와 셸만
 ├── package.sh      버전·태그 검사 뒤 src/를 zip

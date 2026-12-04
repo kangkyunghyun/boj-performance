@@ -1,9 +1,3 @@
-/**
- * @file graph.js
- * @description Chart.js 라이브러리를 이용하여 차트를 렌더링하는 함수
- */
-
-// 그래프 그리는 함수
 // chartData: processData 결과, dark: 카드를 끼울 때 판정한 테마
 // langName: 비교 언어 이름(없으면 모든 언어). 그래프 이름에만 씀
 function drawChart(card, chartData, type, stats, dark, langName) {
@@ -36,13 +30,11 @@ function drawChart(card, chartData, type, stats, dark, langName) {
     if (e.key === "Escape") tipButton.blur();
   });
 
-  // 색상 설정 (다크 모드 대응)
   const barColor = dark ? "#444444" : "#cfcfcf";
   const myColor = dark ? "#ffffff" : "#262626";
   const hoverMyColor = dark ? "#e0e0e0" : "#000000";
   const hoverBarColor = dark ? "#666666" : "#a0a0a0";
 
-  // 캔버스 초기화
   const wrapper = card.querySelector(".canvas-wrapper");
   wrapper.innerHTML = "";
   const canvas = document.createElement("canvas");
@@ -54,13 +46,12 @@ function drawChart(card, chartData, type, stats, dark, langName) {
   wrapper.appendChild(canvas);
   const ctx = canvas.getContext("2d");
 
-  // 막대별 색상 배열 생성
   const isMine = (i) => i === chartData.mine;
   const bgColors = chartData.data.map((_, i) =>
     isMine(i) ? myColor : barColor,
   );
 
-  // 차트 생성. 페이지마다 한 번만 그림
+  // 페이지마다 한 번만 그림
   new Chart(ctx, {
     type: "bar",
     data: {
