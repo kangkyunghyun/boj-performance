@@ -353,7 +353,7 @@
 | 항목 | 내용 |
 |---|---|
 | 날짜 | 2026-11-27 |
-| 상태 | 채택 |
+| 상태 | 대체됨. [D-032](#d-032)로 규칙을 되돌림 |
 | 배경 | 재오픈한 BOJ는 `Sec-Fetch-Mode: cors` 요청에도 결과 표를 준다. curl로 `cors`와 `navigate` 헤더를 보냈을 때 둘 다 결과 20행이었고, 브라우저에서 규칙의 적용 주소 밖(`//status`)으로 기본 헤더 그대로 보낸 페이지 안 조회도 20행이었다. |
 | 채택 | `src/rules.json`과 `declarativeNetRequest` 권한을 지우고 요청 헤더를 바꾸지 않는다. |
 | 영향 | 권한이 `host_permissions`만 남는다. BOJ가 `cors` 요청을 다시 막으면 표시 없음이 되고, 그때는 D-009의 규칙을 되돌린다. |
@@ -473,3 +473,37 @@
 | 영향 | manifest가 바뀌어 다음 release에 포함한다. Chrome과 AMO 설명 본문의 "홈페이지:" 줄은 `docs/copy/1-1`과 같게 사람이 바꾼다. |
 | 이전 동작 | GitHub Pages 기본 주소 |
 | 근거 | 사용자 결정(2026-12-03), 이슈 #52 |
+
+<br>
+
+<a id="d-031"></a>
+
+**D-031. 확장을 넣는 페이지를 좁히고 Chart.js 공식 압축본을 씀**
+
+| 항목 | 내용 |
+|---|---|
+| 날짜 | 2026-12-04 |
+| 상태 | 채택 |
+| 배경 | 주소가 `status`로 시작하는 모든 채점 현황 페이지에 Chart.js를 포함한 스크립트 전부(약 350KB)를 넣고, `problem_id`가 없거나 대회 페이지면 `main.js`에서 바로 끝냈다. 카드가 뜨지 않는 페이지에서도 매번 Chart.js를 불러와 실행했다(빠른 Mac에서 약 15~25ms). 저장소의 Chart.js는 공식 압축본에 줄바꿈과 들여쓰기가 더해져 345KB였다. |
+| 채택 | manifest content script에 `include_globs`(`*problem_id=*`)와 `exclude_globs`(`*contest_id=*`)를 더해 카드가 뜰 수 있는 페이지에만 넣는다. `main.js`의 같은 조건 확인은 그대로 둔다.<br>`src/js/libs/chart.js`를 같은 버전(4.4.1)의 공식 `dist/chart.umd.js`로 바꾼다(205KB, jsDelivr와 unpkg에서 같은 SHA-256 확인). 파일 내용은 고치지 않는다는 규칙은 그대로다.<br>차트 애니메이션은 그대로 둔다. BOJ 요청 수와 순서는 바꾸지 않는다. |
+| 대안 | 차트 애니메이션 끄기: 뜨는 모션이 있는 편이 낫다며 사용자가 택하지 않음<br>요청 동시 전송: BOJ 부담과 "한 번에 하나씩" 약속 때문에 하지 않음 |
+| 영향 | 권한은 바뀌지 않는다. 확장 zip이 약 116KB에서 99KB로 준다. Chart.js를 올릴 때는 공식 `dist/chart.umd.js`를 그대로 넣는다. |
+| 이전 동작 | 모든 `status*` 페이지에 주입, 다시 포맷된 Chart.js(345KB) |
+| 근거 | 사용자 결정(2026-12-04), 이슈 #70 |
+
+<br>
+
+<a id="d-032"></a>
+
+**D-032. 요청 헤더 규칙을 되돌림(declarativeNetRequestWithHostAccess)**
+
+| 항목 | 내용 |
+|---|---|
+| 날짜 | 2026-12-04 |
+| 상태 | 채택 |
+| 배경 | 배포 중인 1.2.1을 포함해 카드가 뜨지 않았다. BOJ가 `Sec-Fetch-Dest`가 `document`가 아닌 요청에 상태 200과 빈 본문을 준다(curl로 `document` 49KB, `empty`·`iframe` 0바이트, 헤더 없음 49KB). 확장의 페이지 안 fetch는 `empty`라 내 제출 조회가 빈 결과가 되어 조용히 끝났다. 페이지 스크립트, 백그라운드 fetch, iframe 모두 이 헤더를 `document`로 만들 수 없다. |
+| 채택 | D-009의 선언형 요청 규칙(`src/rules.json`, BOJ `/status` 요청의 `Sec-Fetch-Mode`·`Dest`·`Site`·`User`를 페이지 이동 값으로)을 되돌린다. 권한은 `declarativeNetRequestWithHostAccess`로 규칙을 `host_permissions`(acmicpc.net) 안으로 한정한다. 로그인한 실제 브라우저(Aside, Chromium 158)의 새 탭에서 카드가 다시 뜨는 것을 확인했다. |
+| 대안 | `declarativeNetRequest`: 동작은 같지만 모든 사이트에 규칙을 걸 수 있는 권한이고 Firefox 권한 요청에 표시됨<br>BOJ가 차단을 풀 때까지 기다림: 그동안 모든 사용자에게 카드가 안 뜸 |
+| 영향 | Chromium 158 확장 상세 화면에는 `WithHostAccess`도 "모든 페이지에서 콘텐츠 차단"으로 표시된다. Chrome과 Whale에서는 1.2.1에서 업데이트할 때 새 권한 승인 전까지 확장이 꺼질 수 있어 릴리스 노트에 알린다. Firefox는 이 권한을 요청 창에 표시하지 않는다. |
+| 이전 동작 | 요청 헤더를 바꾸지 않음([D-023](#d-023)) |
+| 근거 | 사용자 결정(2026-12-04), 이슈 #72 |

@@ -1,9 +1,4 @@
-/**
- * @file ui.js
- * @description DOM 요소를 생성, 삽입, 조작하는 UI 관련 함수 모음
- */
-
-// 그래프가 들어갈 컨테이너 생성, 페이지에 주입. 카드는 스켈레톤으로 시작
+// 결과 표 위에 카드 두 개를 넣는다. 카드는 스켈레톤으로 시작
 function injectGraphContainer(dark) {
   // 테이블 위에 삽입. 자리가 없으면 넣지 않음
   const target = document.querySelector(".table-responsive");
@@ -12,10 +7,8 @@ function injectGraphContainer(dark) {
   container.id = "boj-performance-graph-container";
   target.parentNode.insertBefore(container, target);
 
-  // 다크 모드 적용
   container.classList.toggle("boj-graph-dark", dark);
 
-  // 카드 레이아웃 생성
   const chartsRow = document.createElement("div");
   chartsRow.className = "charts-row";
 
@@ -48,7 +41,7 @@ function createCardElement(title, id) {
   return card;
 }
 
-// 카드의 상태를 에러로 업데이트
+// 표본을 하나도 받지 못했을 때
 function updateCardError(card) {
   const statArea = card.querySelector(".stat-area");
   statArea.removeAttribute("aria-busy");

@@ -9,6 +9,7 @@
 ```
 src/
 ├── manifest.json   content script 주입 범위, 권한
+├── rules.json      BOJ 조회 요청의 Sec-Fetch-* 헤더 규칙(BOJ가 document가 아닌 요청을 빈 본문으로 막음)
 ├── js/             전역 함수 공유. manifest의 js 배열 순서가 곧 의존 순서
 │   ├── utils.js    로그인 ID, 언어 필터 값의 언어명, 다크 모드 감지
 │   ├── api.js      /status HTML을 fetch → DOMParser로 크롤링
@@ -16,7 +17,7 @@ src/
 │   ├── ui.js       카드 DOM 생성·삽입
 │   ├── graph.js    Chart.js 렌더링
 │   ├── main.js     진입점
-│   └── libs/chart.js  Chart.js v4.4.1 번들. 수정 금지
+│   └── libs/chart.js  Chart.js v4.4.1 공식 압축본(dist/chart.umd.js) 그대로. 수정 금지
 └── css/            layout / card / tooltip / theme(다크)
 scripts/            배포 자동화 전용. 확장에 들어가지 않음. Node 표준 라이브러리와 셸만
 ├── package.sh      버전·태그 검사 뒤 src/를 zip
