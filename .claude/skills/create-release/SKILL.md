@@ -46,6 +46,15 @@ gh workflow run publish-firefox.yml --ref main -f version=<버전> -f confirm_pu
 gh run list --workflow publish-chrome.yml --limit 1
 ```
 
+### 랜딩만 배포할 때
+
+`develop`의 변경이 확장(`src/`, manifest)을 바꾸지 않으면 release 없이 랜딩만 `main`에 넣는다. 버전, 노트, 태그, Release, 스토어 게시는 하지 않는다.
+
+1. `git diff --stat origin/main origin/develop -- src/`가 비었는지 확인한다. 차이가 있으면 이 경로를 쓰지 않고 release를 낸다.
+2. head `develop`, base `main` PR을 연다. 제목 `chore: 랜딩 배포 (<요지>) (#이슈번호)`, 본문에 `src/` 차이 없음, 버전 그대로, 스토어 영향 없음.
+3. 사용자 지시 뒤 merge commit으로 병합하고 `pages.yml` 실행과 실제 사이트를 확인한다.
+4. 순서 9의 되합치기를 한다.
+
 ### 자동화가 실패했을 때
 
 - zip은 태그 커밋의 `src/`로 만든다. 작업 트리에 미커밋 변경이 있으면 섞이지 않게 임시 worktree에서 만든다. zip 최상위에 `manifest.json`이 있어야 하고 `.`으로 시작하는 파일은 뺀다. zip은 커밋하지 않는다.
@@ -61,6 +70,7 @@ unzip -l boj-performance-<버전>.zip | grep -E ' manifest.json$'
 
 - 병합, 태그, push, 되합치기는 사용자 지시가 있을 때만 한다. 이 스킬 호출만으로 승인된 것으로 보지 않는다.
 - feature 브랜치에서 버전을 올리지 않는다.
+- 랜딩만 배포한 `main` 커밋에 태그를 달거나 게시 워크플로를 실행하지 않는다.
 - 태그를 `main` 밖의 커밋에 달거나, 이미 push한 태그를 옮기지 않는다.
 - 게시 워크플로는 사용자 지시가 있을 때만 실행한다. 게시 요청 성공을 스토어 공개로 보고하지 않는다. 공개는 스토어 심사 뒤다.
 - 웨일 업로드를 했다고 보고하지 않는다. 사람이 한다.
