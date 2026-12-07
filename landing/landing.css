@@ -1176,6 +1176,27 @@ h2 {
   }
 }
 
+/* 폭 360px까지 GitHub 마크와 설치 버튼 옆에서 로고가 한 줄로 남게 메뉴 줄을 좁힌다 */
+@media (max-width: 400px) {
+  .nav {
+    gap: 8px;
+    padding-inline: 14px 10px;
+  }
+
+  .nav .brand {
+    gap: 7px;
+    font-size: 16px;
+  }
+
+  .github-button {
+    padding: 0 4px;
+  }
+
+  .nav .btn-sm {
+    padding: 0 12px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
