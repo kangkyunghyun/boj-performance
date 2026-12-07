@@ -12,11 +12,12 @@ description: 현재 브랜치로 Draft PR을 만들거나 기존 PR을 갱신할
 | `feature/*` | `develop` | squash |
 | `release/*` | `main` | merge commit |
 | `hotfix/*` | `main` | merge commit |
-| `main`(release·hotfix 병합 뒤 되합치기) | `develop` | merge commit |
+| `develop`(확장 변경 없는 랜딩만 배포) | `main` | merge commit |
+| `main`(release·hotfix·랜딩 배포 병합 뒤 되합치기) | `develop` | merge commit |
 
 - 제목은 `<type>: <한글 설명> (#이슈번호)`. type은 create-commit의 표와 같다. 예: `fix: 백준 도메인 변경(acmicpc.net) 대응 (#12)`.
 - 이슈 번호는 브랜치 이름에서 읽는다. release·hotfix처럼 이름에 번호가 없으면 대화에서 확정된 번호를 쓰고, 없으면 묻는다.
-- release·hotfix PR과 되합치기 PR은 create-release 절차 안에서 만든다.
+- release·hotfix PR, 랜딩 배포 PR, 되합치기 PR은 create-release 절차 안에서 만든다.
 - PR 생성 요청은 head 브랜치 push와 Draft PR 생성까지다. ready 전환, 머지, 태그는 포함하지 않는다.
 
 ## 본문
@@ -52,7 +53,7 @@ description: 현재 브랜치로 Draft PR을 만들거나 기존 PR을 갱신할
 
 ## 금지
 
-- `main`, `develop`을 head로 새 작업 PR을 만들지 않는다. 되합치기 PR은 예외다.
+- `main`, `develop`을 head로 새 작업 PR을 만들지 않는다. 되합치기 PR과 랜딩 배포 PR은 예외다.
 - 실행하지 않은 검증을 체크하거나 통과했다고 쓰지 않는다.
 - `MERGED`를 확인하지 않고 `git branch -D`를 쓰지 않는다.
 - 사용자 지시 없이 ready 전환, 머지, 원격 브랜치 삭제를 하지 않는다.

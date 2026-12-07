@@ -76,6 +76,8 @@ BOJ 로그인 세션이 필요한 확인은 Aside `--account u1`로 할 수 있�
 5. 웨일은 API가 없다. GitHub Release의 zip을 손으로 올린다.
 6. 자동화가 실패하면 `create-release` 스킬의 "자동화가 실패했을 때"대로 로컬에서 zip을 만들어 손으로 올린다.
 
+랜딩만 배포: `develop`에 쌓인 변경이 확장(`src/`, manifest)을 바꾸지 않으면 release 없이 head `develop`, base `main` PR을 merge commit으로 병합해 랜딩만 배포할 수 있다. 버전·태그·Release·스토어 제출은 하지 않는다. PR 전에 `git diff --stat origin/main origin/develop -- src/`가 비었는지 확인한다. 병합 뒤 `pages.yml` 배포를 확인하고 `main`을 `develop`에 되합친다. 절차는 `create-release` 스킬.
+
 스토어: [Chrome](https://chromewebstore.google.com/detail/boj-performance/bklabnmnfggmenngdnlndikconflcbij), [Whale](https://store.whale.naver.com/detail/clhhbjiamhmgpehbmmacbppbiiijccpd), [Firefox](https://addons.mozilla.org/ko/firefox/addon/boj-performance).
 
 게시 워크플로가 쓰는 저장소 Secrets(Settings → Secrets and variables → Actions):
@@ -97,7 +99,8 @@ git flow를 쓴다.
 | `feature/<이슈번호>-<영어-kebab>` | `develop` | `develop` | squash | 기능, 문서, 리팩토링, CI |
 | `release/<버전>` | `develop` | `main` | merge commit | 버전 올리기, 배포 직전 수정 |
 | `hotfix/<버전>` | `main` | `main` | merge commit | 배포본 긴급 수정(예: BOJ 쪽 변경 대응). 버전 올림 포함 |
-| `main` 되합치기 | | `develop` | merge commit | release·hotfix를 `main`에 병합한 뒤 `develop`에 반영 |
+| `develop` 랜딩 배포 | | `main` | merge commit | `develop`의 변경이 `src/`와 manifest를 바꾸지 않을 때 랜딩만 배포. 버전·태그·Release·스토어 제출 없음 |
+| `main` 되합치기 | | `develop` | merge commit | release·hotfix·랜딩 배포를 `main`에 병합한 뒤 `develop`에 반영 |
 
 - `main`, `develop`은 저장소 규칙(Settings → Rules)으로 보호한다. PR로만 병합하고 `test`(Validation)와 `gitleaks`(Security)가 통과해야 한다. 강제 push와 삭제는 막혀 있다.
 - 작업은 GitHub 이슈부터 연다. 브랜치 이름과 PR 제목에 이슈 번호를 적고 PR 본문에 `Close #번호`를 넣는다. Dependabot의 액션 업데이트 PR(`dependabot/...` 브랜치)은 예외로, 이슈 없이 검토 뒤 squash 병합한다.
@@ -122,7 +125,7 @@ git flow를 쓴다.
 | `create-commit` | 규칙에 맞는 커밋 |
 | `create-pr` | Draft PR 생성·갱신, 머지 뒤 로컬 브랜치 정리 |
 | `request-codex-review` | 로컬 Codex CLI 리뷰와 지적 판단 |
-| `create-release` | release·hotfix, 태그, 되합치기, 스토어 게시 |
+| `create-release` | release·hotfix, 랜딩만 배포, 태그, 되합치기, 스토어 게시 |
 | `release-copy` | 릴리스 노트에서 계속 알릴 기능을 골라 스토어 설명·홍보글(`docs/copy/`)에 반영 |
 | `boj-diagnose` | "작동 안 함"일 때 BOJ 쪽 변경 진단 |
 
