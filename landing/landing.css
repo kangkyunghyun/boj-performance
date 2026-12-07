@@ -193,8 +193,28 @@ code {
   color: #ffffff;
 }
 
-.nav .btn {
+.nav-actions {
   justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.github-button {
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  border-radius: 999px;
+  color: #a3a3aa;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.github-button:hover {
+  background: rgb(255 255 255 / 0.08);
+  color: #ffffff;
 }
 
 .hero-copy {
@@ -419,13 +439,6 @@ h2 {
 
 .specimen {
   margin: 0;
-}
-
-.specimen figcaption {
-  margin-top: 12px;
-  color: var(--muted);
-  font-size: 13px;
-  text-align: center;
 }
 
 /* 확장 카드 색 그대로(밝은 테마 #262626 막대, 어두운 테마 흰 막대) */
@@ -1095,6 +1108,19 @@ h2 {
 }
 
 @media (max-width: 640px) {
+  .nav {
+    gap: 12px;
+  }
+
+  .nav-actions {
+    gap: 4px;
+  }
+
+  /* 로고 글자가 두 줄로 꺾이지 않게 숫자만 접는다. 이름에는 숫자가 남는다 */
+  .github-stars {
+    display: none;
+  }
+
   .toc ol {
     columns: 1;
   }
@@ -1147,6 +1173,27 @@ h2 {
 
   .copy {
     margin-left: 0;
+  }
+}
+
+/* 폭 360px까지 GitHub 마크와 설치 버튼 옆에서 로고가 한 줄로 남게 메뉴 줄을 좁힌다 */
+@media (max-width: 400px) {
+  .nav {
+    gap: 8px;
+    padding-inline: 14px 10px;
+  }
+
+  .nav .brand {
+    gap: 7px;
+    font-size: 16px;
+  }
+
+  .github-button {
+    padding: 0 4px;
+  }
+
+  .nav .btn-sm {
+    padding: 0 12px;
   }
 }
 

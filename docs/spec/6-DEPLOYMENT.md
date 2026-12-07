@@ -15,6 +15,7 @@
 | 제출 | 같은 zip을 Chrome 웹 스토어, 네이버 웨일 스토어, Firefox Add-ons에 각각 제출<br>스토어별로 `manifest.json`을 고치지 않음 |
 | 제출 방법 | Chrome, Firefox: 사람이 버전과 확인 문구를 넣어 시작하는 자동 제출<br>`main`의 최신 커밋이 그 버전 태그일 때만 제출<br>Firefox는 `### Internal` 절을 뺀 노트를 버전 노트(`ko`)로 보냄. 남는 절이 없으면 노트 없이 제출<br>노트 파일이 없으면 업로드 전에 실패<br>웨일: 공개 API가 없어 사람이 GitHub Release의 zip을 올림<br>자동 제출이 실패하면 같은 태그 커밋에서 zip을 만들어 사람이 올림 |
 | 반영 | 스토어별 심사 뒤 설치한 사용자에게 업데이트됨 |
+| 랜딩만 배포 | `develop`의 변경이 확장 소스 폴더와 `manifest.json`을 바꾸지 않으면 버전을 올리지 않고 `develop`을 `main`에 병합해 랜딩만 배포함([D-034](DECISIONS.md#d-034))<br>버전 태그, GitHub Release, 스토어 제출 없음. 병합 뒤 `main`을 `develop`에 되합침 |
 
 | 노트 절 | 내용 | 보이는 곳 |
 |---|---|---|
@@ -62,14 +63,15 @@
 |---|---|
 | 주소 | `https://boj-performance.nageunelab.com/`<br>Cloudflare DNS의 CNAME(`boj-performance` → `kangkyunghyun.github.io`, DNS only)과 저장소 Pages 커스텀 도메인, HTTPS 강제. 배포가 Actions라 `CNAME` 파일은 두지 않음<br>예전 GitHub Pages 기본 주소는 GitHub가 새 주소로 301 넘김<br>manifest `homepage_url`([4-1-6](4-1-CONTRACT.md#4-1-6-외부-링크)) |
 | 소스 | 저장소의 랜딩 폴더. 빌드와 외부 라이브러리 없이 그대로 올림. 외부 스크립트는 방문 통계용 Google 태그(gtag.js) 하나 |
-| 배포 | GitHub Pages(소스: GitHub Actions)<br>`main` push 가운데 랜딩 폴더나 배포 워크플로가 바뀐 경우와 수동 실행<br>`github-pages` 환경이 `main`만 허용해 다른 브랜치에서는 배포하지 않음 |
-| 내용 | 제목과 한 줄 소개, 설치 버튼과 다른 브라우저 링크, 브라우저 창 안의 채점 현황 캡처, 카드가 보여 주는 것, 카드 읽는 법(카드를 크게 그리고 번호로 설명), 기능 3개, 개인정보 약속과 자주 묻는 질문, 업데이트 소식, 설치 권유와 스토어 링크 3개, GitHub 저장소와 이슈 링크, 저작권 표기와 개인정보 처리방침 링크 |
+| 배포 | GitHub Pages(소스: GitHub Actions)<br>`main` push 가운데 랜딩 폴더나 배포 워크플로가 바뀐 경우와 수동 실행<br>`github-pages` 환경이 `main`만 허용해 다른 브랜치에서는 배포하지 않음<br>확장 변경 없이 랜딩만 바뀌었으면 release 없이 `main`에 넣음([6-1](#6-1-배포-경로)의 랜딩만 배포) |
+| 내용 | 메뉴 줄(로고, 구역 링크, GitHub 버튼, 설치 버튼), 제목과 한 줄 소개, 설치 버튼과 다른 브라우저 링크, 브라우저 창 안의 채점 현황 캡처, 카드가 보여 주는 것, 카드 읽는 법(카드를 크게 그리고 번호로 설명), 기능 3개, 개인정보 약속과 자주 묻는 질문, 업데이트 소식, 설치 권유와 스토어 링크 3개, 바닥글의 GitHub 저장소와 이슈 링크, 저작권 표기와 개인정보 처리방침 링크<br>개인정보 구역에는 저장소 링크를 따로 두지 않음 |
 | 디자인 | 색은 확장 카드에서 가져옴: 먹색 내 막대, 회색 막대, 상위 비율 파란색 하나. 바탕은 흰색, 첫 화면은 늘 어두운 흑연색 면, 설치 권유는 파란 면. 색 있는 면은 이 둘뿐이고 나머지는 흰 면에 얇은 선<br>장식은 분포 막대. 문체는 해요체<br>스크립트 없이 HTML·CSS로 동작(자주 묻는 질문은 `details`). 아코디언은 펼칠 때 높이가 늘어나는 모션(지원 브라우저만, 동작 줄이기 설정이면 없음) |
+| GitHub 버튼 | 메뉴 줄의 설치 버튼 왼쪽. GitHub 마크(공식 원본, 글자색 상속)와 Star 수. 저장소를 새 창으로 엶<br>Star 수는 `GET https://api.github.com/repos/kangkyunghyun/boj-performance`의 `stargazers_count`. 0 이상의 정수일 때만 숫자를 보이고, 받기 전과 실패했을 때는 마크만<br>접근성 이름 "GitHub 저장소", Star 수가 있으면 "GitHub 저장소, Star N개"<br>폭 640px 이하에서는 숫자를 접고 접근성 이름에만 남김. 폭 400px 이하에서는 메뉴 줄 간격과 버튼 안쪽 여백, 로고 글자를 줄여 폭 360px까지 로고 글자가 한 줄<br>개인정보 처리방침 페이지는 마크만 두고 Star 수를 싣지 않음 |
 | 업데이트 소식 | `GET https://api.github.com/repos/kangkyunghyun/boj-performance/releases?per_page=10`에서 draft가 아닌 최근 3개<br>최신 하나만 펼침. 버전 이름과 게시 날짜를 보임<br>본문은 `### Internal` 절을 빼고 제목, 목록, 문단, `` `코드` ``만 글자로 보임. 본문의 HTML은 해석하지 않고 글자 그대로 |
-| 캐시 | 받은 3개를 탭의 `sessionStorage`에 두고 같은 탭에서는 다시 요청하지 않음<br>인증 없는 GitHub API 한도가 IP당 시간당 60회 |
+| 캐시 | 받은 릴리스 3개와 Star 수를 탭의 `sessionStorage`에 두고 같은 탭에서는 다시 요청하지 않음<br>인증 없는 GitHub API 한도가 IP당 시간당 60회 |
 | 실패 | 요청 실패, 응답 형식 오류, Release 0개이면 "업데이트 소식을 불러오지 못했어요" 문구. GitHub 릴리스 페이지 링크는 늘 보임 |
 | 색 | 운영체제 색 모드(`prefers-color-scheme`)만 따름. 전환 버튼 없음<br>어두운 모드에서는 채점 현황 캡처도 어두운 테마 캡처로 바뀜 |
-| 개인정보 처리방침 | `/privacy/`. 운영자는 나그네랩(대표 강경현), 연락처와 보호책임자 메일은 `privacy@nageunelab.com`. 사업자 정보는 넣지 않음<br>개인정보 보호위원회 작성지침의 항목 순서를 따르고, 처리하지 않는 항목은 "처리하지 않음"으로 둠<br>확장은 BOJ 로그인 아이디를 BOJ 조회 주소에만 쓰고, 표본은 탭의 `sessionStorage`에만 둠. 랜딩 접속 기록은 GitHub(Pages, API)가 받음(위탁, 미국 이전)<br>홈페이지 방문 통계(Google Analytics 4)의 항목, 보관 기간, Google LLC 위탁과 미국 이전, 쿠키(`_ga`, `_ga_00N6X7MDE4`)와 거부 방법을 적음. 쿠키 동의 창은 두지 않음. 동작이 바뀌면 같은 작업에서 고치고 시행일과 이전 내용을 알림 |
+| 개인정보 처리방침 | `/privacy/`. 운영자는 나그네랩(대표 강경현), 연락처와 보호책임자 메일은 `privacy@nageunelab.com`. 사업자 정보는 넣지 않음<br>개인정보 보호위원회 작성지침의 항목 순서를 따르고, 처리하지 않는 항목은 "처리하지 않음"으로 둠<br>확장은 BOJ 로그인 아이디를 BOJ 조회 주소에만 쓰고, 표본은 탭의 `sessionStorage`에만 둠. 랜딩 접속 기록은 GitHub(Pages, API)가 받음(위탁, 미국 이전). 홈페이지의 세션 저장소 항목은 업데이트 소식과 Star 수<br>홈페이지 방문 통계(Google Analytics 4)의 항목, 보관 기간, Google LLC 위탁과 미국 이전, 쿠키(`_ga`, `_ga_00N6X7MDE4`)와 거부 방법을 적음. 쿠키 동의 창은 두지 않음. 동작이 바뀌면 같은 작업에서 고치고 시행일과 이전 내용을 알림 |
 | 방문 통계 | Google Analytics 4(측정 ID `G-00N6X7MDE4`). 첫 페이지와 처리방침에 넣고 확장 프로그램에는 넣지 않음<br>스토어 링크 클릭을 이벤트로 남김: `click_chrome_store`, `click_firefox_store`, `click_whale_store`(링크 주소의 호스트로 구분)<br>보관 기간은 이벤트와 사용자 데이터 14개월, 새 활동 시 재설정 끔<br>랜딩의 "BOJ 밖으로 보내지 않음" 같은 문구는 확장 프로그램에 대한 것임을 밝힘. 방문 통계는 처리방침에만 적고 랜딩 본문에는 따로 쓰지 않음 |
 | 운영 표기 | 사이트에 나오는 운영자는 "나그네랩(대표 강경현)"으로 통일(처리방침). 푸터는 저작권 표기 "© 2026 Nageune Lab"(`https://nageunelab.com` 링크)만 둠. 연도는 처음 공개한 해이고, 해가 바뀌면 첫 release에서 "© 2026–<올해>"로 고침. 처리방침에는 상호 "나그네랩"을 씀<br>스토어 게시자와 스토어 지원 이메일(`kyunghyun@nageunelab.com`)은 개인(비판매자) |
-| 검색 노출 | 각 페이지에 고유한 제목, 설명, `canonical`. 첫 페이지에 Open Graph, `twitter:card`, 네이버 사이트 소유 확인 meta, JSON-LD `SoftwareApplication`(화면에 있는 값만)<br>사이트 루트에 `robots.txt`(전체 허용, 사이트맵 줄), `sitemap.xml`(첫 페이지와 처리방침), IndexNow 키 파일<br>핵심 사실(비교하는 제출 수, 실행 시간과 메모리, 지원 브라우저, 무료)은 글자로 둠. 질문형 페이지, 키워드 반복, `llms.txt`는 두지 않음<br>네이버 서치어드바이저: 사업용 계정 nageunelab에 등록(2026-12-04). 옮기는 동안 예전 개인 계정의 소유 확인 meta도 함께 둠 |
+| 검색 노출 | 각 페이지에 고유한 제목, 설명, `canonical`. 첫 페이지에 Open Graph, `twitter:card`, 네이버 사이트 소유 확인 meta, JSON-LD `SoftwareApplication`(화면에 있는 값만)<br>사이트 루트에 `robots.txt`(전체 허용, 사이트맵 줄), `sitemap.xml`(첫 페이지와 처리방침), IndexNow 키 파일<br>핵심 사실(비교하는 제출 수, 실행 시간과 메모리, 지원 브라우저, 무료)은 글자로 둠. 질문형 페이지, 키워드 반복, `llms.txt`는 두지 않음<br>네이버 서치어드바이저: 사업용 계정 nageunelab에 등록(2026-12-04). 옛 개인 계정 태그는 2026-12-04에 뺐다 |
