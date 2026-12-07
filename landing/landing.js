@@ -107,6 +107,46 @@
     return releases;
   }
 
+  const REPOSITORY_API = "https://api.github.com/repos/kangkyunghyun/boj-performance";
+  const STARS_KEY = "boj-performance-landing:stars";
+
+  // 응답은 신뢰 경계 밖이다. 0 이상의 정수만 숫자로 보고, 나머지는 숫자를 숨긴다.
+  function readStarCount(value) {
+    const count = typeof value === "string" && /^\d+$/.test(value) ? Number(value) : value;
+    return Number.isInteger(count) && count >= 0 ? count : null;
+  }
+
+  // 메뉴 줄 GitHub 버튼의 Star 수. 받기 전과 실패했을 때는 마크만 남는다.
+  async function initStars(doc, fetchFn, storage) {
+    const link = doc.querySelector("[data-github-link]");
+    const count = doc.querySelector("[data-github-stars]");
+    if (!link || !count) return;
+    let stars = null;
+    try {
+      stars = readStarCount(storage.getItem(STARS_KEY));
+    } catch {
+      // 저장소를 못 쓰면 새로 받는다
+    }
+    if (stars === null) {
+      try {
+        const res = await fetchFn(REPOSITORY_API, { headers: { Accept: "application/vnd.github+json" } });
+        if (!res.ok) return;
+        stars = readStarCount((await res.json())?.stargazers_count);
+      } catch {
+        return;
+      }
+      if (stars === null) return;
+      try {
+        storage.setItem(STARS_KEY, String(stars));
+      } catch {
+        // 캐시는 없어도 된다
+      }
+    }
+    count.textContent = String(stars);
+    count.hidden = false;
+    link.setAttribute("aria-label", `GitHub 저장소, Star ${stars}개`);
+  }
+
   async function init(doc, fetchFn, storage) {
     const list = doc.getElementById("release-list");
     const status = doc.getElementById("release-status");
@@ -121,7 +161,7 @@
   }
 
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { stripInternalSection, parseReleaseBody };
+    module.exports = { stripInternalSection, parseReleaseBody, readStarCount, initStars };
   } else {
     let storage = null;
     try {
@@ -129,6 +169,8 @@
     } catch {
       // 저장소 차단 환경
     }
-    init(document, window.fetch.bind(window), storage ?? { getItem: () => null, setItem() {} });
+    const fallback = { getItem: () => null, setItem() {} };
+    init(document, window.fetch.bind(window), storage ?? fallback);
+    initStars(document, window.fetch.bind(window), storage ?? fallback);
   }
 })();
