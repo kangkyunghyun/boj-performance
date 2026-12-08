@@ -86,14 +86,14 @@
 |---|---|
 | 채널 | `#boj-performance-bot`. 문의, 피드백 알림은 없음(확장과 랜딩에 문의 기능이 없음) |
 | 웹훅 | Apps Script 스크립트 속성에만 둠. 저장소, 문서, 코드에 적지 않음 |
-| 형식 | 첫 줄 `{이모지} {종류} \| {대상} \| {값}`. 같은 줄의 값은 ` \| `로 나눔<br>사용자 입력(리뷰 본문)은 Slack 특수 문자 `&`, `<`, `>`를 바꿔 넣음. 리뷰 작성자 이름과 이메일은 넣지 않음 |
+| 형식 | 첫 줄 `{이모지} {종류} \| {대상} \| {값}`. 같은 줄의 값은 ` \| `로 나눔<br>사용자 입력(리뷰 본문)은 Slack 특수 문자 `&`, `<`, `>`를 바꿔 넣음. 리뷰 작성자는 스토어에 공개된 표시 이름을 넣고, 이메일은 넣지 않음 |
 | 실패 | Slack 전송 실패는 로그만 남기고 다시 보내지 않음. 같은 메일은 메시지 ID로 한 번만 보냄<br>스크립트 자체 오류는 Apps Script가 운영 메일함으로 실패 메일을 보냄 |
 
 | 알림 | 주기 | 감지 | 형식 |
 |---|---|---|---|
-| 심사 | 5분마다 | 운영 메일함의 최근 2일 스토어 메일<br>Chrome `chromewebstore-noreply@google.com`, Firefox `nobody@mozilla.org`(제목 `Mozilla Add-ons:`), 웨일 `whale_noreply@navercorp.com` | `✅/⚠️/📮 심사 \| {스토어} \| {상태}`<br>`BOJ Performance {버전}`<br>`<스토어 링크\|스토어에서 보기>` |
+| 심사 | 5분마다 | 운영 메일함의 최근 2일 스토어 메일<br>Chrome `chromewebstore-noreply@google.com`, Firefox `nobody@mozilla.org`(제목 `Mozilla Add-ons:`), 웨일 `whale_noreply@navercorp.com`(다른 메일함에서 전달 규칙으로 운영 메일함에 들어옴) | `✅/⚠️/📮 심사 \| {스토어} \| {상태}`<br>`BOJ Performance {버전}`<br>`<스토어 링크\|스토어에서 보기>` |
 | GitHub 실패 | 5분마다 | 운영 메일함의 `notifications@github.com` 메일 중 제목이 `[kangkyunghyun/boj-performance] Run failed:` 또는 `PR run failed:`인 것 | `🔴 실패 \| {워크플로}`<br>`{브랜치 또는 PR 제목} \| {커밋 7자}`<br>`<실행 링크\|GitHub에서 보기>` |
-| 리뷰 | 1시간마다 | Chrome 리뷰 페이지(`hl=ko`, 한국어 리뷰)와 평점 수, Firefox AMO ratings API(개발자 답글 제외), 웨일 네이버 댓글 API(`p_2633`)<br>처음 실행 때 있던 리뷰는 보내지 않음 | `⭐ 리뷰 \| {스토어} \| ★★★★★`<br>`> {본문 전체}`(본문이 없으면 `글 없이 별점만 남김`)<br>`버전 {버전} \| <링크\|스토어에서 보기>`<br>Chrome 평점 수만 늘면 `⭐ 새 평점 \| Chrome 웹 스토어 \| 평점 N개 → M개 (평균 X)` |
+| 리뷰 | 1시간마다 | Chrome 리뷰 페이지(`hl=ko`, 한국어 리뷰)와 평점 수, Firefox AMO ratings API(개발자 답글 제외), 웨일 네이버 댓글 API(`p_2633`)<br>처음 실행 때 있던 리뷰는 보내지 않음 | `⭐ 리뷰 \| {스토어} \| ★★★★★`<br>`> {본문 전체}`(본문이 없으면 `글 없이 별점만 남김`)<br>`{작성자} \| 버전 {버전} \| <링크\|스토어에서 보기>`<br>Chrome 평점 수만 늘면 `⭐ 새 평점 \| Chrome 웹 스토어 \| 평점 N개 → M개 (평균 X)` |
 | 매일 사용자 수 | 매일 09시(Asia/Seoul) | 스토어가 공개하는 값. 정의는 아래 표 | `📊 사용자 수 \| {M/d}`<br>`Chrome N (+d) \| Firefox N \| 웨일 N`<br>`합계 N (+d)` |
 
 스토어마다 사용자 수의 정의가 달라 합계는 성격이 다른 값을 더한 참고치다. 추세를 볼 때는 스토어별 값을 따로 본다.
