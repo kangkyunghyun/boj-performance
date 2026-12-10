@@ -17,7 +17,7 @@
 | [4-3-STATE-MANAGEMENT.md](4-3-STATE-MANAGEMENT.md) | 4-3 상태 관리 |
 | [4-4-EXECUTION.md](4-4-EXECUTION.md) | 4-4 실행. 요청 순서, BOJ 쪽 변경과 증상 |
 | [5-1-VERIFICATION.md](5-1-VERIFICATION.md) | 5-1 검증. 요구사항 대응, 검증 케이스 |
-| [6-DEPLOYMENT.md](6-DEPLOYMENT.md) | 6 배포. 릴리스 노트, 스토어 제출, 호환 조건, 되돌리기, 랜딩 페이지 |
+| [6-DEPLOYMENT.md](6-DEPLOYMENT.md) | 6 배포. 릴리스 노트, 스토어 제출, 호환 조건, 되돌리기, 랜딩 페이지, 운영 알림 |
 | [DECISIONS.md](DECISIONS.md) | 결정 기록 |
 
 <br>
@@ -33,6 +33,7 @@
 | 테마 판정 변경 | [2-2-4](2-2-REQUIREMENTS.md#2-2-4-테마), [4-1-5](4-1-CONTRACT.md#4-1-5-boj-extended-테마-설정), [4-3](4-3-STATE-MANAGEMENT.md) |
 | 구성 요소나 파일 추가 | [4-2](4-2-COMPONENT-ARCHITECTURE.md) |
 | 릴리스 | [6](6-DEPLOYMENT.md), 저장소 루트 [AGENTS.md](../../AGENTS.md)의 릴리스 |
+| 심사, 실패, 리뷰, 사용자 수 알림 | [6-6](6-DEPLOYMENT.md#6-6-운영-알림) |
 | 릴리스 노트 문구, 랜딩 페이지 | [6-1](6-DEPLOYMENT.md#6-1-배포-경로), [6-5](6-DEPLOYMENT.md#6-5-랜딩-페이지), [5-1-4](5-1-VERIFICATION.md#5-1-4-릴리스-노트와-랜딩) |
 
 <br>
