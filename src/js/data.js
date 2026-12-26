@@ -12,14 +12,18 @@ function pickBest(subs) {
 // 초과: 95번째 백분위수까지를 1·2·5×10^k 폭으로 나누고(30개 이하인 가장 작은 폭)
 //       그 위는 to가 Infinity인 맨 오른쪽 구간 하나
 function makeBins(sorted) {
-  const distinct = [...new Set(sorted)];
-  if (distinct.length <= 30) {
-    return distinct.map((v) => ({
-      from: v,
-      to: v,
-      count: sorted.filter((x) => x === v).length,
-    }));
+  const distinct = [];
+  let i = 0;
+  for (; i < sorted.length; i++) {
+    const v = sorted[i];
+    if (i > 0 && v === sorted[i - 1]) {
+      distinct[distinct.length - 1].count++;
+    } else {
+      if (distinct.length === 30) break;
+      distinct.push({ from: v, to: v, count: 1 });
+    }
   }
+  if (i === sorted.length) return distinct;
 
   const min = sorted[0];
   const p95 = sorted[Math.ceil(sorted.length * 0.95) - 1];

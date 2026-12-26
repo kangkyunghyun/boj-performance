@@ -64,11 +64,6 @@
   animation: boj-skeleton-pulse 1.2s ease-in-out infinite;
 }
 
-.skeleton-big {
-  width: 96px;
-  height: 30px;
-}
-
 .skeleton-sub {
   width: 72px;
   height: 14px;
