@@ -29,6 +29,7 @@ BOJ는 공개 API를 제공하지 않는다. BOJ Performance는 채점 현황 �
 | BOJ 도메인 | `acmicpc.net` |
 | `www` 호스트 | `www.acmicpc.net`<br>BOJ가 301 응답으로 `acmicpc.net`에 보냄 |
 | 확장을 넣는 페이지 | `https://acmicpc.net/status*`<br>`https://www.acmicpc.net/status*`<br>그중 주소에 `problem_id=`가 있고 `contest_id=`가 없는 페이지만(`include_globs`, `exclude_globs`). 전체 채점 현황, 사용자 채점 현황, 대회 채점 현황에는 스크립트를 넣지 않음 |
+| 스크립트 실행 시점 | `run_at`은 `document_end`. DOM 구성이 끝나면 이미지 등의 로딩 완료를 기다리지 않고 실행 |
 | `host_permissions` | `https://acmicpc.net/*`<br>`https://www.acmicpc.net/*` |
 | `permissions` | `declarativeNetRequestWithHostAccess`<br>4-1-3의 요청 헤더 규칙에만 씀. 규칙은 `host_permissions` 안(acmicpc.net)에서만 동작 |
 
