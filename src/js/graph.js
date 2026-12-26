@@ -2,12 +2,10 @@
 // langName: 비교 언어 이름(없으면 모든 언어). 그래프 이름에만 씀
 function drawChart(card, chartData, type, stats, dark, langName) {
   const statArea = card.querySelector(".stat-area");
-  statArea.removeAttribute("aria-busy");
   const unit = type === "time" ? "ms" : "KB";
   const metric = type === "time" ? "실행 시간" : "메모리";
 
   statArea.innerHTML = `
-      <div class="card-stat-big">${stats.val} ${unit}</div>
       <div class="card-stat-sub">
           상위 <span class="beats-highlight">${stats.top}%</span>
           <button type="button" class="tooltip-wrapper">
@@ -29,6 +27,8 @@ function drawChart(card, chartData, type, stats, dark, langName) {
   tipButton.addEventListener("keydown", (e) => {
     if (e.key === "Escape") tipButton.blur();
   });
+
+  statArea.removeAttribute("aria-busy");
 
   const barColor = dark ? "#444444" : "#cfcfcf";
   const myColor = dark ? "#ffffff" : "#262626";
@@ -70,6 +70,7 @@ function drawChart(card, chartData, type, stats, dark, langName) {
       ],
     },
     options: {
+      animation: { duration: 300 },
       responsive: true,
       maintainAspectRatio: false,
       plugins: {

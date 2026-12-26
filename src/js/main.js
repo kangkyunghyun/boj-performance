@@ -23,7 +23,7 @@ async function main() {
 
   // 테마는 카드를 넣을 때 한 번만 판정
   const dark = isDarkMode();
-  const ui = injectGraphContainer(dark);
+  const ui = injectGraphContainer(dark, myRecord);
   if (!ui) return;
   const { timeCard, memoryCard } = ui;
 
@@ -39,7 +39,7 @@ async function main() {
     }
   };
 
-  // 표본을 다 받은 뒤 한 번만 그림. 그 전까지는 스켈레톤
+  // 표본을 다 받은 뒤 한 번만 그림. 그 전까지 보조 줄과 그래프만 스켈레톤
   const loadAndDraw = async () => {
     const cacheKey = sampleCacheKey(problemId, langId);
     const cached = loadSampleCache(cacheKey);

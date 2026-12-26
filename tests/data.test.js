@@ -73,6 +73,21 @@ test("BOJP-QA-040 큰 메모리, 폭 10000, 표본 밖 내 값 포함", () => {
   assert.equal(d.mine, 0);
 });
 
+test("makeBins 빈 표본이면 막대 없음", () => {
+  assert.deepEqual(makeBins([]), []);
+});
+
+test("makeBins 30번째 값의 중복까지 세고 31번째 값부터 전체 표본으로 구간 계산", () => {
+  const sorted = range(30, (i) => [i, i]).flat();
+  assert.deepEqual(makeBins(sorted), range(30, (i) => ({ from: i, to: i, count: 2 })));
+
+  // 62건 중 59번째 값은 29. 31번째 종류인 100은 모두 마지막 구간에 든다.
+  assert.deepEqual(makeBins([...sorted, 100, 100]), [
+    ...range(30, (i) => ({ from: i, to: i, count: 2 })),
+    { from: 30, to: Infinity, count: 2 },
+  ]);
+});
+
 test("makeBins 서로 다른 값 30개면 값마다 막대", () => {
   const sorted = range(30, (i) => i * 7);
   const bins = makeBins(sorted);
