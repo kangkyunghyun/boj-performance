@@ -13,14 +13,15 @@
 | 릴리스 노트 | 버전마다 노트 파일 `v<버전>.md` 하나가 원본<br>release·hotfix 브랜치에서 버전을 올릴 때 함께 씀<br>절은 `### Features`, `### Fixes`, `### Internal`. 절별로 보이는 곳은 아래 표 |
 | 패키지 | `main`의 버전 태그 `v<버전>`을 push하면 태그와 `version`이 같은지 확인하고 확장 소스 폴더를 zip 하나로 묶음<br>zip 최상위에 `manifest.json`이 있음<br>zip을 첨부하고 노트 파일을 본문으로 한 GitHub Release를 만듦<br>노트 파일이 없거나 비면 Release를 만들지 않고 실패 |
 | 제출 | 같은 zip을 Chrome 웹 스토어, 네이버 웨일 스토어, Firefox Add-ons에 각각 제출<br>스토어별로 `manifest.json`을 고치지 않음 |
-| 제출 방법 | Chrome, Firefox: 사람이 버전과 확인 문구를 넣어 시작하는 자동 제출<br>`main`의 최신 커밋이 그 버전 태그일 때만 제출<br>Firefox는 `### Internal` 절을 뺀 노트를 버전 노트(`ko`)로 보냄. 남는 절이 없으면 노트 없이 제출<br>노트 파일이 없으면 업로드 전에 실패<br>웨일: 공개 API가 없어 사람이 GitHub Release의 zip을 올림<br>자동 제출이 실패하면 같은 태그 커밋에서 zip을 만들어 사람이 올림 |
+| 제출 방법 | Chrome, Firefox: 사람이 버전과 확인 문구를 넣어 시작하는 자동 제출<br>`main`의 최신 커밋이 그 버전 태그일 때만 제출<br>Firefox는 `### Internal` 절을 뺀 노트를 버전 노트(`ko`)로 보냄. 남는 절이 없으면 노트 없이 제출<br>노트 파일이 없으면 업로드 전에 실패<br>자동 제출이 실패하면 같은 태그 커밋에서 zip을 만들어 사람이 올림 |
+| 웨일 제출 | 배포 요청에 웨일이 포함되면 추가 확인 없이 Aside `--account u1`로 개발자 화면에서 BOJ Performance의 버전과 상태를 확인함. 같은 버전이 심사 중이거나 승인됐으면 다시 제출하지 않음<br>GitHub Release의 zip을 올리고 `새로운 기능`에 `### Internal` 절을 뺀 공개 노트를 평문으로 입력한 뒤 리뷰를 요청함 |
 | 반영 | 스토어별 심사 뒤 설치한 사용자에게 업데이트됨 |
 | 랜딩만 배포 | `develop`의 변경이 확장 소스 폴더와 `manifest.json`을 바꾸지 않으면 버전을 올리지 않고 `develop`을 `main`에 병합해 랜딩만 배포함([D-034](DECISIONS.md#d-034))<br>버전 태그, GitHub Release, 스토어 제출 없음. 병합 뒤 `main`을 `develop`에 되합침 |
 
 | 노트 절 | 내용 | 보이는 곳 |
 |---|---|---|
-| `### Features` | 사용자에게 보이는 새 기능 | GitHub Release, 랜딩, Firefox 버전 노트 |
-| `### Fixes` | 사용자에게 보이는 수정 | GitHub Release, 랜딩, Firefox 버전 노트 |
+| `### Features` | 사용자에게 보이는 새 기능 | GitHub Release, 랜딩, Firefox 버전 노트, 웨일 `새로운 기능` |
+| `### Fixes` | 사용자에게 보이는 수정 | GitHub Release, 랜딩, Firefox 버전 노트, 웨일 `새로운 기능` |
 | `### Internal` | 배포, 테스트, 문서 같은 내부 변경 | GitHub Release에만 |
 
 앞 버전 이후 어느 스토어에 나가지 않은 변경도 다음 버전 노트에 넣는다.
@@ -44,6 +45,7 @@
 | 시점 | 확인 |
 |---|---|
 | 제출 전 | 압축 해제 확장으로 5-1의 검증 케이스 전체 확인 |
+| 웨일 리뷰 요청 후 | 대시보드에서 제출한 버전과 `심사 중` 상태를 확인하고 공개 여부와 구분해 보고 |
 | 반영 후 | 스토어에서 업데이트한 설치본으로 BOJP-QA-001 확인 |
 | 태그 push 뒤 | GitHub Release 본문이 노트 파일과 같음<br>랜딩 업데이트 소식에 새 버전이 보임(BOJP-QA-046) |
 

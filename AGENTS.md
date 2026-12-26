@@ -73,8 +73,8 @@ BOJ 로그인 세션이 필요한 확인은 Aside `--account u1`로 할 수 있�
    - `Publish Chrome Web Store`: 확인 문구 `publish-chrome`
    - `Publish Firefox Add-ons`: 확인 문구 `publish-firefox`
    - CLI: `gh workflow run publish-chrome.yml --ref main -f version=<버전> -f confirm_publish=publish-chrome`
-5. 웨일은 API가 없다. GitHub Release의 zip을 손으로 올린다.
-6. 자동화가 실패하면 `create-release` 스킬의 "자동화가 실패했을 때"대로 로컬에서 zip을 만들어 손으로 올린다.
+5. 스토어 배포 요청에 웨일이 포함되면 추가 확인 없이 Aside `--account u1`로 [웨일 심사 요청](.claude/skills/create-release/SKILL.md#웨일-심사-요청) 절차를 따른다. 같은 버전이 심사 중이거나 승인됐으면 다시 제출하지 않는다.
+6. Chrome이나 Firefox 자동 제출이 실패하면 `create-release` 스킬의 "자동화가 실패했을 때"대로 로컬에서 zip을 만들어 손으로 올린다.
 
 랜딩만 배포: `develop`에 쌓인 변경이 확장(`src/`, manifest)을 바꾸지 않으면 release 없이 head `develop`, base `main` PR을 merge commit으로 병합해 랜딩만 배포할 수 있다. 버전·태그·Release·스토어 제출은 하지 않는다. PR 전에 `git diff --stat origin/main origin/develop -- src/`가 비었는지 확인한다. 병합 뒤 `pages.yml` 배포를 확인하고 `main`을 `develop`에 되합친다. 절차는 `create-release` 스킬.
 

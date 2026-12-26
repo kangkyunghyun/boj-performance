@@ -4,8 +4,8 @@
 
 | 절 | 내용 | 보이는 곳 |
 |---|---|---|
-| `### Features` | 사용자에게 보이는 새 기능 | GitHub Release, 랜딩, Firefox 버전 노트 |
-| `### Fixes` | 사용자에게 보이는 수정 | GitHub Release, 랜딩, Firefox 버전 노트 |
+| `### Features` | 사용자에게 보이는 새 기능 | GitHub Release, 랜딩, Firefox 버전 노트, 웨일 `새로운 기능` |
+| `### Fixes` | 사용자에게 보이는 수정 | GitHub Release, 랜딩, Firefox 버전 노트, 웨일 `새로운 기능` |
 | `### Internal` | 배포, 테스트, 문서 같은 내부 변경 | GitHub Release에만 |
 
 - 없는 절은 쓰지 않는다. 문법은 절 제목, `- ` 목록, `` `코드` ``만 쓴다. 랜딩이 이것만 그린다.

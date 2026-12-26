@@ -19,7 +19,7 @@ description: 새 버전을 스토어에 내거나 배포본을 긴급 수정할 
 | 8 | 태그 | `main`의 병합 커밋에 `v<버전>` 태그를 달고 push |
 | 9 | 되합치기 | head `main`, base `develop` PR을 만들고 사용자 지시 뒤 merge commit으로 병합 |
 | 10 | 패키지 | 태그 push로 `release.yml`이 zip과 노트 파일 본문의 GitHub Release를 만든다. 실행 결과, Release의 zip 첨부와 본문, `pages.yml` 랜딩 배포를 확인 |
-| 11 | 스토어 | 사용자 지시 뒤 `main`에서 `publish-chrome.yml`, `publish-firefox.yml`을 실행. 웨일은 Release의 zip을 사람이 올림. 4단계에서 스토어 설명을 고쳤을 때만 `docs/copy/1-1-STORE-LISTING.md`를 사람이 설명란에 붙여 넣음. 입력, Secrets, 스토어 링크는 루트 `AGENTS.md`의 릴리스 절 |
+| 11 | 스토어 | 사용자 지시 뒤 `main`에서 `publish-chrome.yml`, `publish-firefox.yml`을 실행. 웨일은 아래 [웨일 심사 요청](#웨일-심사-요청) 절차를 따름. 4단계에서 스토어 설명을 고쳤을 때만 `docs/copy/1-1-STORE-LISTING.md`를 사람이 설명란에 붙여 넣음. 입력, Secrets, 스토어 링크는 루트 `AGENTS.md`의 릴리스 절 |
 
 ## 단계별 규칙
 
@@ -45,6 +45,15 @@ gh workflow run publish-chrome.yml --ref main -f version=<버전> -f confirm_pub
 gh workflow run publish-firefox.yml --ref main -f version=<버전> -f confirm_publish=publish-firefox
 gh run list --workflow publish-chrome.yml --limit 1
 ```
+
+### 웨일 심사 요청
+
+스토어 배포 요청에 웨일이 포함되면 추가 확인 없이 Aside `--account u1`로 [웨일 업데이트 안내](https://developers.whale.naver.com/distribution/update/)에 따라 제출한다.
+
+1. 웨일 스토어 개발자 화면의 `확장앱 관리`에서 BOJ Performance의 버전과 심사 상태를 확인한다. 제출할 버전이 이미 심사 중이거나 승인됐으면 다시 제출하지 않고 현재 상태를 보고한다.
+2. BOJ Performance의 버전을 선택하고 `수정하기`를 누른다. `수정한 패키지 업로드`에서 GitHub Release의 `boj-performance-v<버전>.zip`을 올리고 앱 이름과 새 버전이 맞는지 확인한다.
+3. 릴리스 노트에서 `### Internal` 절과 마크다운 기호를 뺀다. 공개할 내용을 `새로운 기능`에 평문으로 넣는다. 스토어 설명란은 그대로 둔다.
+4. `리뷰 요청`을 누르고 `확인`을 선택한다. 대시보드에서 BOJ Performance의 새 버전과 `심사 중` 상태를 확인한 뒤 심사 요청 결과와 공개 여부를 구분해 보고한다.
 
 ### 랜딩만 배포할 때
 
@@ -73,8 +82,7 @@ unzip -l boj-performance-<버전>.zip | grep -E ' manifest.json$'
 - 랜딩만 배포한 `main` 커밋에 태그를 달거나 게시 워크플로를 실행하지 않는다.
 - 태그를 `main` 밖의 커밋에 달거나, 이미 push한 태그를 옮기지 않는다.
 - 게시 워크플로는 사용자 지시가 있을 때만 실행한다. 게시 요청 성공을 스토어 공개로 보고하지 않는다. 공개는 스토어 심사 뒤다.
-- 웨일 업로드를 했다고 보고하지 않는다. 사람이 한다.
 
 ## 완료 보고
 
-버전, 브랜치, PR URL과 상태, 태그와 그 커밋, 되합치기 PR 상태, Release와 zip 확인 결과, 실행한 게시 워크플로와 결과, 남은 사람 작업(웨일 업로드, 스토어 심사 확인)을 보고한다.
+버전, 브랜치, PR URL과 상태, 태그와 그 커밋, 되합치기 PR 상태, Release와 zip 확인 결과, 실행한 게시 워크플로와 결과, 남은 심사와 공개 확인 사항을 보고한다. 웨일이 배포 대상이면 대시보드에서 확인한 버전과 심사 상태도 적는다.
